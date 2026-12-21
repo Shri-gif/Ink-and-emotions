@@ -1,0 +1,236 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Your READORA e-book payment confirmation.">
+
+    <title>Payment Successful | READORA</title>
+
+    <link rel="icon" href="assets/favicon.ico">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="payment-result-page">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a href="index.html" class="logo">
+                READORA<span>.</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="books.html">Explore Books</a>
+                <a href="my-library.html">My Library</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <a href="my-library.html" class="btn btn-outline">
+                    My Library
+                </a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- PAYMENT SUCCESS CONTENT -->
+    <main class="payment-result-section">
+
+        <div class="container">
+
+            <div class="payment-result-card">
+
+                <!-- VERIFICATION LOADING -->
+                <div id="verificationLoading" class="verification-loading">
+
+                    <div class="loading-spinner"></div>
+
+                    <h2>Verifying Your Payment</h2>
+
+                    <p>
+                        Please wait while we confirm your transaction.
+                        Do not close this page.
+                    </p>
+
+                </div>
+
+
+                <!-- SUCCESS CONTENT -->
+                <div id="paymentSuccessContent" style="display:none;">
+
+                    <div class="result-icon success-icon">
+                        ✓
+                    </div>
+
+                    <span class="section-eyebrow">PAYMENT CONFIRMED</span>
+
+                    <h1>Thank You for Your Purchase!</h1>
+
+                    <p class="result-description">
+                        Your payment has been successfully verified.
+                        Your e-book is now available in your READORA library.
+                    </p>
+
+
+                    <!-- ORDER DETAILS -->
+                    <div class="transaction-details">
+
+                        <div class="transaction-row">
+                            <span>Order ID</span>
+                            <strong id="successOrderId">--</strong>
+                        </div>
+
+                        <div class="transaction-row">
+                            <span>Book Name</span>
+                            <strong id="successBookTitle">--</strong>
+                        </div>
+
+                        <div class="transaction-row">
+                            <span>Amount Paid</span>
+                            <strong id="successAmount">₹0.00</strong>
+                        </div>
+
+                        <div class="transaction-row">
+                            <span>Payment Status</span>
+                            <strong class="status-success" id="successPaymentStatus">
+                                Verified
+                            </strong>
+                        </div>
+
+                        <div class="transaction-row">
+                            <span>Transaction ID</span>
+                            <strong id="successTransactionId">--</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- ACTIONS -->
+                    <div class="result-actions">
+
+                        <a href="my-library.html" class="btn btn-primary">
+                            Go to My Library
+                        </a>
+
+                        <a href="books.html" class="btn btn-outline">
+                            Explore More Books
+                        </a>
+
+                    </div>
+
+
+                    <div class="result-security-note">
+                        <span>🔐</span>
+
+                        <p>
+                            Your purchased book is securely linked to your account.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <!-- VERIFICATION FAILED / PENDING -->
+                <div id="verificationPending" style="display:none;">
+
+                    <div class="result-icon pending-icon">
+                        !
+                    </div>
+
+                    <h1>Payment Verification Pending</h1>
+
+                    <p class="result-description">
+                        We received your request, but your payment is not
+                        confirmed yet. Please check your library again later.
+                    </p>
+
+                    <div class="result-actions">
+
+                        <a href="my-library.html" class="btn btn-primary">
+                            Check My Library
+                        </a>
+
+                        <a href="contact.html" class="btn btn-outline">
+                            Contact Support
+                        </a>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ERROR -->
+                <div id="verificationError" style="display:none;">
+
+                    <div class="result-icon error-icon">
+                        !
+                    </div>
+
+                    <h1>Unable to Verify Payment</h1>
+
+                    <p class="result-description" id="verificationErrorMessage">
+                        We couldn't verify your payment at this moment.
+                        Please contact support with your order details.
+                    </p>
+
+                    <div class="result-actions">
+
+                        <a href="contact.html" class="btn btn-primary">
+                            Contact Support
+                        </a>
+
+                        <a href="books.html" class="btn btn-outline">
+                            Explore Books
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="auth-footer">
+
+        <div class="container">
+
+            <p>© 2026 READORA. All rights reserved.</p>
+
+            <a href="index.html">
+                Back to Home
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/payment.js"></script>
+
+</body>
+</html>
