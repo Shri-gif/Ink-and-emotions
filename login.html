@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Login to your READORA account and access your digital library.">
+    <title>Login | READORA</title>
+
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="auth-page">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a href="index.html" class="logo">
+                READORA<span>.</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="books.html">Explore Books</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="register.html" class="btn btn-primary">
+                    Create Account
+                </a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    ☰
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- LOGIN SECTION -->
+    <main class="auth-section">
+
+        <div class="auth-container">
+
+            <!-- LEFT CONTENT -->
+            <div class="auth-visual">
+
+                <div class="auth-visual-content">
+
+                    <span class="section-eyebrow">WELCOME BACK</span>
+
+                    <h1>Your next chapter starts here.</h1>
+
+                    <p>
+                        Sign in to continue your reading journey.
+                        Your purchased books are always available
+                        in your personal digital library.
+                    </p>
+
+                    <div class="auth-benefits">
+
+                        <div class="auth-benefit">
+                            <span>✓</span>
+                            <p>Access your purchased books anytime.</p>
+                        </div>
+
+                        <div class="auth-benefit">
+                            <span>✓</span>
+                            <p>Discover new knowledge and ideas.</p>
+                        </div>
+
+                        <div class="auth-benefit">
+                            <span>✓</span>
+                            <p>Keep your digital library organized.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- LOGIN FORM -->
+            <div class="auth-form-wrapper">
+
+                <div class="auth-form-header">
+                    <a href="index.html" class="auth-mobile-logo">
+                        READORA<span>.</span>
+                    </a>
+
+                    <h2>Welcome Back</h2>
+
+                    <p>Enter your account details to continue.</p>
+                </div>
+
+
+                <form id="loginForm" class="auth-form">
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+
+                        <div class="password-label-row">
+                            <label for="password">Password</label>
+
+                            <a href="#" id="forgotPasswordLink" class="forgot-password">
+                                Forgot Password?
+                            </a>
+                        </div>
+
+                        <div class="password-input-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Enter your password"
+                                autocomplete="current-password"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                id="togglePassword"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="form-group remember-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                    </div>
+
+
+                    <div
+                        id="loginMessage"
+                        class="auth-message"
+                        role="alert"
+                        aria-live="polite"
+                        style="display:none;"
+                    ></div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary auth-submit-btn"
+                        id="loginSubmitBtn"
+                    >
+                        Login to Account
+                    </button>
+
+                </form>
+
+
+                <div class="auth-divider">
+                    <span>OR</span>
+                </div>
+
+
+                <div class="auth-switch">
+                    <p>
+                        Don't have an account?
+                        <a href="register.html">Create Account</a>
+                    </p>
+                </div>
+
+
+                <div class="auth-security-note">
+                    <span>🔒</span>
+                    <p>Your account information is protected.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="auth-footer">
+        <div class="container">
+            <p>© 2026 READORA. All rights reserved.</p>
+            <a href="index.html">Back to Home</a>
+        </div>
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>
