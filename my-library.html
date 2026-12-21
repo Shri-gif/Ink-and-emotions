@@ -1,0 +1,253 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Access all your purchased READORA e-books in one place.">
+    <title>My Library | READORA</title>
+
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/library.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a href="index.html" class="logo">
+                READORA<span>.</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="books.html">Explore Books</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="my-library.html" class="active">My Library</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <div class="user-menu" id="userMenu">
+                    <button type="button" class="user-menu-btn" id="userMenuBtn">
+                        <span class="user-avatar" id="userAvatar">U</span>
+                        <span id="userName">My Account</span>
+                        <span class="dropdown-arrow">⌄</span>
+                    </button>
+
+                    <div class="user-dropdown" id="userDropdown">
+                        <a href="my-library.html">My Library</a>
+                        <button type="button" id="logoutBtn">Logout</button>
+                    </div>
+                </div>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- LIBRARY HERO -->
+    <section class="library-hero">
+        <div class="container">
+
+            <div class="library-welcome">
+                <div>
+                    <span class="section-eyebrow">YOUR PERSONAL COLLECTION</span>
+
+                    <h1>My Library<span>.</span></h1>
+
+                    <p>
+                        Welcome back, <strong id="welcomeName">Reader</strong>.
+                        Your purchased books are waiting for you.
+                    </p>
+                </div>
+
+                <a href="books.html" class="btn btn-primary">
+                    Explore More Books
+                </a>
+            </div>
+
+
+            <!-- LIBRARY STATS -->
+            <div class="library-stats">
+
+                <div class="library-stat-card">
+                    <span class="stat-icon">📚</span>
+                    <div>
+                        <strong id="totalBooks">0</strong>
+                        <span>Books Owned</span>
+                    </div>
+                </div>
+
+                <div class="library-stat-card">
+                    <span class="stat-icon">📖</span>
+                    <div>
+                        <strong id="recentBooks">0</strong>
+                        <span>Recently Added</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- LIBRARY CONTENT -->
+    <main class="library-section">
+        <div class="container">
+
+            <div class="library-toolbar">
+
+                <div>
+                    <h2>Your Bookshelf</h2>
+                    <p>All your purchased e-books in one place.</p>
+                </div>
+
+                <div class="library-search">
+                    <input
+                        type="search"
+                        id="librarySearch"
+                        placeholder="Search your books..."
+                        aria-label="Search your library"
+                    >
+                </div>
+
+            </div>
+
+
+            <!-- LOADING -->
+            <div id="libraryLoading" class="library-loading">
+                <div class="loading-spinner"></div>
+                <p>Loading your library...</p>
+            </div>
+
+
+            <!-- ERROR -->
+            <div id="libraryError" class="library-error" style="display:none;">
+                <h3>Unable to Load Your Library</h3>
+                <p id="libraryErrorMessage">
+                    Something went wrong while loading your books.
+                </p>
+
+                <button type="button" class="btn btn-primary" id="retryLibraryBtn">
+                    Try Again
+                </button>
+            </div>
+
+
+            <!-- EMPTY LIBRARY -->
+            <div id="emptyLibrary" class="empty-library" style="display:none;">
+
+                <div class="empty-library-icon">📚</div>
+
+                <h3>Your Library Is Empty</h3>
+
+                <p>
+                    You haven't purchased any books yet.
+                    Explore our collection and add your first e-book.
+                </p>
+
+                <a href="books.html" class="btn btn-primary">
+                    Explore Books
+                </a>
+
+            </div>
+
+
+            <!-- NO SEARCH RESULTS -->
+            <div id="noLibraryResults" class="empty-library" style="display:none;">
+
+                <div class="empty-library-icon">🔍</div>
+
+                <h3>No Books Found</h3>
+
+                <p>
+                    We couldn't find any books matching your search.
+                    Try another title or author name.
+                </p>
+
+                <button type="button" class="btn btn-outline" id="clearLibrarySearch">
+                    Clear Search
+                </button>
+
+            </div>
+
+
+            <!-- BOOK GRID -->
+            <div class="library-grid" id="libraryBooks" style="display:none;">
+                <!-- Purchased books will load dynamically -->
+            </div>
+
+
+            <!-- LIBRARY NOTICE -->
+            <div class="library-notice" id="libraryNotice">
+                <span>🔐</span>
+                <p>
+                    Your purchased books are linked to your account.
+                    Only verified purchases appear in your library.
+                </p>
+            </div>
+
+        </div>
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo footer-logo">
+                    READORA<span>.</span>
+                </a>
+
+                <p>
+                    Discover knowledge, explore ideas and read more
+                    with your digital library.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="books.html">All Books</a>
+                <a href="my-library.html">My Library</a>
+                <a href="about.html">About Us</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Support</h4>
+                <a href="contact.html">Contact Us</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Create Account</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 READORA. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/library.js"></script>
+
+</body>
+</html>
