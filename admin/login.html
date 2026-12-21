@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+
+    <title>Admin Login | READORA</title>
+
+    <link rel="icon" href="../assets/favicon.ico">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            background: #f7f6f2;
+            font-family: Arial, sans-serif;
+            color: #171717;
+        }
+
+        .login-container {
+            width: 100%;
+            max-width: 430px;
+            padding: 40px 35px;
+            background: #fff;
+            border: 1px solid #e9e5dc;
+            border-radius: 16px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.06);
+        }
+
+        .brand {
+            text-align: center;
+            margin-bottom: 32px;
+        }
+
+        .brand-name {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .brand-label {
+            margin-top: 8px;
+            color: #a17c39;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        h1 {
+            margin: 0 0 8px;
+            font-size: 25px;
+            text-align: center;
+        }
+
+        .subtitle {
+            margin: 0 0 30px;
+            color: #777;
+            font-size: 14px;
+            text-align: center;
+            line-height: 1.6;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        input {
+            width: 100%;
+            height: 48px;
+            padding: 0 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            outline: none;
+            font-size: 14px;
+            background: #fff;
+        }
+
+        input:focus {
+            border-color: #a17c39;
+            box-shadow: 0 0 0 3px rgba(161, 124, 57, 0.1);
+        }
+
+        .password-wrapper {
+            position: relative;
+        }
+
+        .password-wrapper input {
+            padding-right: 75px;
+        }
+
+        .toggle-password {
+            position: absolute;
+            top: 50%;
+            right: 12px;
+            transform: translateY(-50%);
+            border: none;
+            background: none;
+            color: #a17c39;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .login-button {
+            width: 100%;
+            height: 49px;
+            margin-top: 8px;
+            border: none;
+            border-radius: 8px;
+            background: #171717;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .login-button:hover {
+            background: #a17c39;
+        }
+
+        .login-button:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .message {
+            display: none;
+            margin: 15px 0;
+            padding: 12px;
+            border-radius: 7px;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .message.error {
+            display: block;
+            color: #a12626;
+            background: #fff0f0;
+            border: 1px solid #f2d0d0;
+        }
+
+        .message.success {
+            display: block;
+            color: #236b3b;
+            background: #effaf1;
+            border: 1px solid #ccebd3;
+        }
+
+        .back-link {
+            display: block;
+            margin-top: 25px;
+            color: #888;
+            font-size: 12px;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .back-link:hover {
+            color: #a17c39;
+        }
+
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 32px 22px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="login-container">
+
+        <div class="brand">
+            <div class="brand-name">READORA</div>
+            <div class="brand-label">Admin Portal</div>
+        </div>
+
+        <h1>Admin Login</h1>
+
+        <p class="subtitle">
+            Sign in to manage your digital bookstore.
+        </p>
+
+        <form id="adminLoginForm">
+
+            <div class="form-group">
+                <label for="adminEmail">Admin Email</label>
+
+                <input
+                    type="email"
+                    id="adminEmail"
+                    name="email"
+                    placeholder="Enter admin email"
+                    autocomplete="username"
+                    required
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="adminPassword">Password</label>
+
+                <div class="password-wrapper">
+                    <input
+                        type="password"
+                        id="adminPassword"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+
+                    <button
+                        type="button"
+                        class="toggle-password"
+                        id="togglePassword"
+                    >
+                        Show
+                    </button>
+                </div>
+            </div>
+
+            <div
+                id="adminLoginMessage"
+                class="message"
+                role="alert"
+                aria-live="polite"
+            ></div>
+
+            <button
+                type="submit"
+                class="login-button"
+                id="adminLoginButton"
+            >
+                Sign In to Admin Panel
+            </button>
+
+        </form>
+
+        <a href="../index.html" class="back-link">
+            ← Back to READORA Website
+        </a>
+
+    </main>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Configuration -->
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase.js"></script>
+
+    <!-- Admin Authentication -->
+    <script src="../js/admin/admin-auth.js"></script>
+
+</body>
+</html>
