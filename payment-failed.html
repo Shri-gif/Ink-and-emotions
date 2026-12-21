@@ -1,0 +1,176 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Payment could not be completed. Check your order and try again.">
+
+    <title>Payment Failed | READORA</title>
+
+    <link rel="icon" href="assets/favicon.ico">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="payment-result-page">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a href="index.html" class="logo">
+                READORA<span>.</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="books.html">Explore Books</a>
+                <a href="my-library.html">My Library</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <a href="my-library.html" class="btn btn-outline">
+                    My Library
+                </a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- PAYMENT FAILED CONTENT -->
+    <main class="payment-result-section">
+
+        <div class="container">
+
+            <div class="payment-result-card">
+
+                <div class="result-icon error-icon">
+                    ×
+                </div>
+
+                <span class="section-eyebrow">PAYMENT NOT COMPLETED</span>
+
+                <h1>We Couldn't Complete Your Payment</h1>
+
+                <p class="result-description">
+                    Your transaction was unsuccessful or cancelled.
+                    Don't worry — you can try again.
+                </p>
+
+
+                <!-- PAYMENT DETAILS -->
+                <div class="transaction-details">
+
+                    <div class="transaction-row">
+                        <span>Order ID</span>
+                        <strong id="failedOrderId">--</strong>
+                    </div>
+
+                    <div class="transaction-row">
+                        <span>Payment Status</span>
+                        <strong class="status-failed" id="failedPaymentStatus">
+                            Not Confirmed
+                        </strong>
+                    </div>
+
+                    <div class="transaction-row">
+                        <span>Reason</span>
+                        <strong id="failedReason">
+                            Payment not completed
+                        </strong>
+                    </div>
+
+                </div>
+
+
+                <!-- PAYMENT MESSAGE -->
+                <div class="payment-help-box">
+
+                    <h3>What can you do?</h3>
+
+                    <ul>
+                        <li>Check your internet connection.</li>
+                        <li>Verify your payment method details.</li>
+                        <li>Check with your bank if money was debited.</li>
+                        <li>Contact support if the issue continues.</li>
+                    </ul>
+
+                </div>
+
+
+                <!-- ACTIONS -->
+                <div class="result-actions">
+
+                    <button
+                        type="button"
+                        class="btn btn-primary"
+                        id="retryPaymentBtn"
+                    >
+                        Try Payment Again
+                    </button>
+
+                    <a href="books.html" class="btn btn-outline">
+                        Browse Books
+                    </a>
+
+                </div>
+
+
+                <div class="result-security-note">
+                    <span>🔒</span>
+
+                    <p>
+                        Your book will be added to your library only after
+                        successful payment verification.
+                    </p>
+                </div>
+
+
+                <div class="support-link">
+                    Need help?
+                    <a href="contact.html">Contact READORA Support</a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="auth-footer">
+
+        <div class="container">
+
+            <p>© 2026 READORA. All rights reserved.</p>
+
+            <a href="index.html">
+                Back to Home
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/payment.js"></script>
+
+</body>
+</html>
