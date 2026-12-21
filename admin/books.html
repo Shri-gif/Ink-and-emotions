@@ -1,0 +1,558 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+
+    <title>Manage Books | READORA Admin</title>
+
+    <link rel="icon" href="../assets/favicon.ico">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f6f6f4;
+            color: #222;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            padding: 28px 18px;
+            background: #171717;
+            color: white;
+        }
+
+        .brand {
+            padding: 0 12px 30px;
+            border-bottom: 1px solid #333;
+        }
+
+        .brand-name {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .brand-label {
+            margin-top: 7px;
+            color: #c49b52;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-title {
+            margin: 28px 12px 12px;
+            color: #888;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 12px;
+            color: #bbb;
+            border-radius: 7px;
+            font-size: 13px;
+            text-decoration: none;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #303030;
+            color: white;
+        }
+
+        .nav-links a.active {
+            border-left: 3px solid #c49b52;
+        }
+
+        .logout-button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 11px;
+            border: 1px solid #444;
+            border-radius: 7px;
+            background: transparent;
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: #303030;
+            color: white;
+        }
+
+        .main-content {
+            min-width: 0;
+            flex: 1;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .topbar p {
+            margin: 7px 0 0;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .add-button {
+            display: inline-block;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            background: #171717;
+            color: white;
+            font-size: 13px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .add-button:hover {
+            background: #a17c39;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 18px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            padding: 20px;
+            background: white;
+            border: 1px solid #eaeaea;
+            border-radius: 10px;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .stat-value {
+            margin-top: 10px;
+            font-size: 25px;
+            font-weight: 700;
+        }
+
+        .content-panel {
+            padding: 22px;
+            background: white;
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+        }
+
+        .filter-bar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 22px;
+        }
+
+        .filter-left {
+            display: flex;
+            gap: 10px;
+            flex: 1;
+            flex-wrap: wrap;
+        }
+
+        .filter-bar input,
+        .filter-bar select {
+            min-height: 42px;
+            padding: 0 12px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            background: white;
+            color: #333;
+            font-size: 13px;
+            outline: none;
+        }
+
+        .filter-bar input {
+            width: 260px;
+            max-width: 100%;
+        }
+
+        .filter-bar input:focus,
+        .filter-bar select:focus {
+            border-color: #a17c39;
+        }
+
+        .book-count {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        th,
+        td {
+            padding: 15px 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        th {
+            color: #888;
+            font-weight: 600;
+            background: #fafafa;
+        }
+
+        td {
+            color: #444;
+        }
+
+        .book-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .book-cover {
+            width: 42px;
+            height: 55px;
+            flex-shrink: 0;
+            object-fit: cover;
+            border-radius: 4px;
+            background: #eee;
+        }
+
+        .book-title {
+            color: #222;
+            font-weight: 600;
+        }
+
+        .book-category {
+            margin-top: 5px;
+            color: #999;
+            font-size: 11px;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status.published {
+            color: #267342;
+            background: #eaf7ee;
+        }
+
+        .status.draft {
+            color: #946b19;
+            background: #fff6df;
+        }
+
+        .action-buttons {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .action-buttons a,
+        .action-buttons button {
+            padding: 7px 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            background: white;
+            color: #555;
+            font-size: 11px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .action-buttons a:hover {
+            border-color: #a17c39;
+            color: #a17c39;
+        }
+
+        .action-buttons button.delete-button {
+            color: #b33b3b;
+        }
+
+        .action-buttons button.delete-button:hover {
+            border-color: #b33b3b;
+            background: #fff5f5;
+        }
+
+        .empty-state {
+            padding: 35px 15px;
+            color: #999;
+            text-align: center;
+            font-size: 13px;
+        }
+
+        .error-message {
+            display: none;
+            margin-bottom: 20px;
+            padding: 13px;
+            border-radius: 7px;
+            background: #fff0f0;
+            color: #a12626;
+            font-size: 13px;
+        }
+
+        .refresh-button {
+            padding: 9px 13px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            background: white;
+            color: #444;
+            cursor: pointer;
+        }
+
+        @media (max-width: 850px) {
+            .admin-layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .nav-links {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .main-content {
+                padding: 20px 14px;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+
+            .content-panel {
+                padding: 15px;
+            }
+
+            .filter-bar input {
+                width: 100%;
+            }
+
+            .filter-left {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-name">READORA</div>
+            <div class="brand-label">Admin Panel</div>
+        </div>
+
+        <div class="nav-title">Main Menu</div>
+
+        <nav class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="books.html" class="active">Books</a>
+            <a href="customers.html">Customers</a>
+            <a href="orders.html">Orders</a>
+            <a href="payments.html">Payments</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <button type="button" id="adminLogoutButton" class="logout-button">
+            Logout
+        </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+
+            <div>
+                <h1>Manage Books</h1>
+                <p>Add, edit and manage your digital books.</p>
+            </div>
+
+            <a href="add-book.html" class="add-button">
+                + Add New Book
+            </a>
+
+        </header>
+
+        <div id="booksError" class="error-message" role="alert"></div>
+
+        <!-- Book Statistics -->
+        <section class="stats-grid">
+
+            <div class="stat-card">
+                <div class="stat-label">Total Books</div>
+                <div class="stat-value" id="totalBooks">0</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Published Books</div>
+                <div class="stat-value" id="publishedBooks">0</div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-label">Draft Books</div>
+                <div class="stat-value" id="draftBooks">0</div>
+            </div>
+
+        </section>
+
+        <!-- Books Table -->
+        <section class="content-panel">
+
+            <div class="filter-bar">
+
+                <div class="filter-left">
+
+                    <input
+                        type="search"
+                        id="bookSearch"
+                        placeholder="Search by book title..."
+                        aria-label="Search books"
+                    >
+
+                    <select id="bookStatusFilter" aria-label="Filter by status">
+                        <option value="all">All Status</option>
+                        <option value="published">Published</option>
+                        <option value="draft">Draft</option>
+                    </select>
+
+                </div>
+
+                <div>
+                    <span class="book-count" id="bookCount">
+                        0 books
+                    </span>
+
+                    <button
+                        type="button"
+                        id="refreshBooks"
+                        class="refresh-button"
+                    >
+                        Refresh
+                    </button>
+                </div>
+
+            </div>
+
+            <div class="table-wrapper">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Book</th>
+                            <th>Price</th>
+                            <th>Category</th>
+                            <th>Sales</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="booksTableBody">
+
+                        <tr>
+                            <td colspan="6" class="empty-state">
+                                Loading books...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+            <div id="emptyBooks" class="empty-state" hidden>
+                No books found. Add your first book to get started.
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Configuration -->
+<script src="../js/config.js"></script>
+<script src="../js/supabase.js"></script>
+
+<!-- Admin Scripts -->
+<script src="../js/admin/admin-auth.js"></script>
+<script src="../js/admin/book-management.js"></script>
+
+</body>
+</html>
