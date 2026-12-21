@@ -1,0 +1,524 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>READORA | Discover Your Next Book</title>
+
+    <meta name="description" content="Explore digital books, practical guides and inspiring stories. Read, learn and grow with READORA.">
+
+    <link rel="icon" href="assets/favicon.ico">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="site-header">
+    <div class="container navbar">
+
+        <a href="index.html" class="logo">
+            <span class="logo-icon">R</span>
+            <span>READORA</span>
+        </a>
+
+        <nav class="nav-links" id="navLinks">
+            <a href="index.html" class="active">Home</a>
+            <a href="books.html">Explore Books</a>
+            <a href="about.html">About</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+
+        <div class="nav-actions">
+            <a href="login.html" class="login-link" id="loginLink">Login</a>
+
+            <a href="register.html" class="btn btn-primary" id="registerLink">
+                Get Started
+            </a>
+
+            <a href="my-library.html" class="btn btn-outline" id="libraryLink" hidden>
+                My Library
+            </a>
+        </div>
+
+        <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">
+            ☰
+        </button>
+
+    </div>
+</header>
+
+
+<!-- MAIN CONTENT -->
+<main>
+
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+
+        <div class="container hero-content">
+
+            <div class="hero-text">
+
+                <span class="eyebrow">
+                    YOUR NEXT GREAT READ STARTS HERE
+                </span>
+
+                <h1>
+                    Knowledge is an
+                    <span>Investment.</span>
+                    Start Reading Today.
+                </h1>
+
+                <p>
+                    Explore thoughtfully created digital books,
+                    practical guides and inspiring stories.
+                    Learn something new, grow your knowledge
+                    and discover new perspectives.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="books.html" class="btn btn-primary">
+                        Explore Books →
+                    </a>
+
+                    <a href="about.html" class="btn btn-outline">
+                        Discover Our Story
+                    </a>
+
+                </div>
+
+                <div class="hero-trust">
+                    <span>✓ Instant Digital Access</span>
+                    <span>✓ Read Anywhere</span>
+                    <span>✓ Free Previews</span>
+                </div>
+
+            </div>
+
+
+            <div class="hero-visual">
+
+                <div class="hero-book-card hero-book-one">
+
+                    <div class="book-cover-placeholder">
+
+                        <span>THE ART OF</span>
+
+                        <strong>
+                            THINKING<br>
+                            BETTER
+                        </strong>
+
+                        <small>
+                            A GUIDE TO SMARTER DECISIONS
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="hero-book-card hero-book-two">
+
+                    <div class="book-cover-placeholder cover-dark">
+
+                        <span>BUILD YOUR</span>
+
+                        <strong>
+                            FUTURE<br>
+                            TODAY
+                        </strong>
+
+                        <small>
+                            LEARN. GROW. CREATE.
+                        </small>
+
+                    </div>
+
+                </div>
+
+
+                <div class="floating-note">
+
+                    <strong>Read. Learn. Grow.</strong>
+
+                    <span>
+                        Your knowledge journey begins here.
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES SECTION -->
+    <section class="section category-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        EXPLORE YOUR INTERESTS
+                    </span>
+
+                    <h2>Browse Categories</h2>
+
+                </div>
+
+                <a href="books.html" class="text-link">
+                    View All Books →
+                </a>
+
+            </div>
+
+
+            <div class="category-grid" id="categoryGrid">
+
+                <a href="books.html?category=education" class="category-card">
+
+                    <span class="category-icon">🎓</span>
+
+                    <h3>Education</h3>
+
+                    <p>Learn something new</p>
+
+                </a>
+
+
+                <a href="books.html?category=business" class="category-card">
+
+                    <span class="category-icon">💼</span>
+
+                    <h3>Business</h3>
+
+                    <p>Build your knowledge</p>
+
+                </a>
+
+
+                <a href="books.html?category=personal-development" class="category-card">
+
+                    <span class="category-icon">🌱</span>
+
+                    <h3>Self Growth</h3>
+
+                    <p>Become better every day</p>
+
+                </a>
+
+
+                <a href="books.html?category=fiction" class="category-card">
+
+                    <span class="category-icon">📖</span>
+
+                    <h3>Fiction</h3>
+
+                    <p>Discover new stories</p>
+
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- FEATURED BOOKS SECTION -->
+    <section class="section featured-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        HANDPICKED FOR YOU
+                    </span>
+
+                    <h2>Featured Books</h2>
+
+                    <p>
+                        Discover books worth your time.
+                    </p>
+
+                </div>
+
+                <a href="books.html" class="text-link">
+                    Explore All →
+                </a>
+
+            </div>
+
+
+            <div class="book-grid" id="featuredBooks">
+
+                <div class="loading-message">
+                    Loading featured books...
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- WHY CHOOSE US -->
+    <section class="section why-section">
+
+        <div class="container">
+
+            <div class="section-heading centered">
+
+                <span class="eyebrow">
+                    THE READORA EXPERIENCE
+                </span>
+
+                <h2>Reading Made Simple</h2>
+
+                <p>
+                    Everything you need for a better digital reading experience.
+                </p>
+
+            </div>
+
+
+            <div class="features-grid">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">📚</div>
+
+                    <h3>Curated Collection</h3>
+
+                    <p>
+                        Explore books across multiple categories and interests.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">👀</div>
+
+                    <h3>Free Preview</h3>
+
+                    <p>
+                        Explore the first five pages before purchasing a book.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">⚡</div>
+
+                    <h3>Instant Access</h3>
+
+                    <p>
+                        Access your purchased books through your personal library.
+                    </p>
+
+                </div>
+
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">🔒</div>
+
+                    <h3>Secure Purchases</h3>
+
+                    <p>
+                        Your purchases and account access are protected.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- LATEST RELEASES -->
+    <section class="section latest-section">
+
+        <div class="container">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="eyebrow">
+                        FRESH OFF THE SHELF
+                    </span>
+
+                    <h2>Latest Releases</h2>
+
+                </div>
+
+                <a href="books.html" class="text-link">
+                    See All Books →
+                </a>
+
+            </div>
+
+
+            <div class="book-grid" id="latestBooks">
+
+                <div class="loading-message">
+                    Loading latest books...
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="cta-section">
+
+        <div class="container cta-content">
+
+            <span class="eyebrow">
+                YOUR NEXT CHAPTER BEGINS NOW
+            </span>
+
+            <h2>Make Every Page Count.</h2>
+
+            <p>
+                Discover new ideas, expand your knowledge
+                and find your next favourite read.
+            </p>
+
+            <a href="books.html" class="btn btn-light">
+                Start Exploring →
+            </a>
+
+        </div>
+
+    </section>
+
+</main>
+
+
+<!-- FOOTER -->
+<footer class="site-footer">
+
+    <div class="container footer-content">
+
+
+        <div class="footer-brand">
+
+            <a href="index.html" class="logo">
+
+                <span class="logo-icon">R</span>
+
+                <span>READORA</span>
+
+            </a>
+
+            <p>
+                A place for curious minds.
+                Discover knowledge, stories and ideas
+                through digital reading.
+            </p>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Explore</h3>
+
+            <a href="books.html">All Books</a>
+
+            <a href="books.html?category=education">Education</a>
+
+            <a href="books.html?category=business">Business</a>
+
+            <a href="books.html?category=fiction">Fiction</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Account</h3>
+
+            <a href="login.html">Login</a>
+
+            <a href="register.html">Register</a>
+
+            <a href="my-library.html">My Library</a>
+
+        </div>
+
+
+        <div class="footer-column">
+
+            <h3>Information</h3>
+
+            <a href="about.html">About Us</a>
+
+            <a href="contact.html">Contact</a>
+
+        </div>
+
+    </div>
+
+
+    <div class="container footer-bottom">
+
+        <p>
+            © <span id="currentYear"></span> READORA. All rights reserved.
+        </p>
+
+        <p>
+            Made for people who love to learn.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<!-- JAVASCRIPT FILES -->
+<script src="js/config.js"></script>
+<script src="js/supabase.js"></script>
+<script src="js/navigation.js"></script>
+<script src="js/books.js"></script>
+
+<script>
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+</script>
+
+</body>
+</html>
