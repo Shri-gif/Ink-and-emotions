@@ -1,0 +1,429 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payments | READORA Admin</title>
+
+    <link rel="icon" href="../assets/favicon.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <style>
+        .payments-page {
+            max-width: 1500px;
+            padding: 35px;
+            margin: auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .page-heading p {
+            color: #777;
+            margin: 0;
+        }
+
+        .admin-btn {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #171717;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .admin-btn:hover {
+            background: #333;
+        }
+
+        .payment-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+        }
+
+        .stat-card span {
+            display: block;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h2 {
+            font-size: 25px;
+            margin: 0;
+        }
+
+        .payments-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .payment-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .payment-filters input,
+        .payment-filters select {
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .payment-filters input {
+            min-width: 220px;
+            flex: 1;
+        }
+
+        .payment-filters input:focus,
+        .payment-filters select:focus {
+            border-color: #b08b48;
+        }
+
+        .table-container {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .payments-table {
+            width: 100%;
+            min-width: 1100px;
+            border-collapse: collapse;
+        }
+
+        .payments-table th,
+        .payments-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .payments-table th {
+            background: #f8f7f4;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .payments-table td {
+            color: #333;
+        }
+
+        .transaction-id {
+            font-weight: 600;
+            color: #171717;
+            overflow-wrap: anywhere;
+        }
+
+        .customer-info strong {
+            display: block;
+            color: #222;
+        }
+
+        .customer-info small {
+            display: block;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: capitalize;
+            white-space: nowrap;
+        }
+
+        .status-success,
+        .status-paid {
+            background: #e7f6eb;
+            color: #21843c;
+        }
+
+        .status-pending {
+            background: #fff4d6;
+            color: #956500;
+        }
+
+        .status-failed {
+            background: #fdeaea;
+            color: #b42318;
+        }
+
+        .status-refunded {
+            background: #eee8ff;
+            color: #6941c6;
+        }
+
+        .loading-state,
+        .empty-state,
+        .error-state {
+            padding: 45px 20px;
+            text-align: center;
+            color: #777;
+        }
+
+        .error-state {
+            color: #b42318;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 1000px) {
+            .payment-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .payments-page {
+                padding: 20px 12px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .payment-stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .payments-toolbar {
+                align-items: stretch;
+            }
+
+            .payment-filters {
+                flex-direction: column;
+            }
+
+            .payment-filters input,
+            .payment-filters select {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .payments-toolbar > button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+                <h2>READORA</h2>
+                <span>ADMIN PANEL</span>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="books.html">Books</a>
+                <a href="customers.html">Customers</a>
+                <a href="orders.html">Orders</a>
+                <a href="payments.html" class="active">Payments</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+
+            <button id="adminLogoutButton" class="admin-logout">
+                Logout
+            </button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <div class="payments-page">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Payments Management</h1>
+                        <p>Monitor transactions and payment records.</p>
+                    </div>
+
+                    <button class="admin-btn" id="refreshPayments">
+                        Refresh Payments
+                    </button>
+                </div>
+
+                <!-- Payment Statistics -->
+                <section class="payment-stats">
+
+                    <div class="stat-card">
+                        <span>Total Revenue Received</span>
+                        <h2 id="totalRevenue">₹0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Successful Payments</span>
+                        <h2 id="successfulPayments">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Pending Payments</span>
+                        <h2 id="pendingPayments">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Failed Payments</span>
+                        <h2 id="failedPayments">0</h2>
+                    </div>
+
+                </section>
+
+                <!-- Filters -->
+                <section class="payments-toolbar">
+
+                    <div class="payment-filters">
+
+                        <input
+                            type="search"
+                            id="paymentSearch"
+                            placeholder="Search transaction ID, order or customer..."
+                        >
+
+                        <select id="paymentStatusFilter">
+                            <option value="all">All Payments</option>
+                            <option value="success">Successful</option>
+                            <option value="pending">Pending</option>
+                            <option value="failed">Failed</option>
+                            <option value="refunded">Refunded</option>
+                        </select>
+
+                        <select id="paymentGatewayFilter">
+                            <option value="all">All Gateways</option>
+                            <option value="razorpay">Razorpay</option>
+                            <option value="stripe">Stripe</option>
+                            <option value="other">Other</option>
+                        </select>
+
+                        <input
+                            type="date"
+                            id="paymentDateFilter"
+                            aria-label="Filter payments by date"
+                        >
+
+                    </div>
+
+                </section>
+
+                <!-- Payments Table -->
+                <section class="table-container">
+
+                    <table class="payments-table">
+
+                        <thead>
+                            <tr>
+                                <th>Transaction ID</th>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Gateway</th>
+                                <th>Payment Date</th>
+                                <th>Amount</th>
+                                <th>Status</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="paymentsTableBody">
+
+                            <tr>
+                                <td colspan="7" class="loading-state">
+                                    Loading payment records...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <!-- Empty State -->
+                    <div id="emptyPayments" class="empty-state hidden">
+                        <h3>No Payments Found</h3>
+                        <p>Payment transactions will appear here.</p>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="paymentsError" class="error-state hidden">
+                        <h3>Unable to Load Payments</h3>
+                        <p>Please check your connection and try again.</p>
+
+                        <button class="admin-btn" id="retryPayments">
+                            Try Again
+                        </button>
+                    </div>
+
+                </section>
+
+                <p id="paymentCount" style="margin-top: 18px; color: #777; font-size: 13px;">
+                    Showing 0 payments
+                </p>
+
+                <p style="margin-top: 15px; color: #999; font-size: 12px;">
+                    Revenue figures should include only verified successful payments.
+                    Refunds and gateway fees should be accounted for separately.
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase.js"></script>
+
+    <script src="../js/admin/admin-auth.js"></script>
+    <script src="../js/admin/payment-management.js"></script>
+
+</body>
+</html>
