@@ -1,0 +1,957 @@
+
+/* =========================================
+   READORA - MAIN WEBSITE STYLESHEET
+   File: css/style.css
+========================================= */
+
+
+/* =========================================
+   1. ROOT VARIABLES
+========================================= */
+
+:root {
+    --primary: #171717;
+    --secondary: #765a2d;
+    --gold: #b08b48;
+
+    --background: #ffffff;
+    --light-background: #f8f7f4;
+
+    --text: #242424;
+    --muted: #777777;
+
+    --border: #e9e6df;
+
+    --success: #21843c;
+    --danger: #b42318;
+
+    --shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+
+    --radius: 12px;
+
+    --container: 1200px;
+}
+
+
+/* =========================================
+   2. GLOBAL RESET
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: var(--background);
+    color: var(--text);
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+button:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+ul {
+    list-style: none;
+}
+
+.container {
+    width: 90%;
+    max-width: var(--container);
+    margin: auto;
+}
+
+.hidden {
+    display: none !important;
+}
+
+
+/* =========================================
+   3. HEADER
+========================================= */
+
+.site-header {
+    width: 100%;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.97);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+}
+
+.header-container {
+    max-width: var(--container);
+    width: 90%;
+    min-height: 76px;
+    margin: auto;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 25px;
+}
+
+.logo {
+    font-size: 27px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--primary);
+}
+
+.logo span {
+    color: var(--gold);
+}
+
+.site-nav {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+}
+
+.site-nav a {
+    color: #555;
+    font-size: 14px;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.site-nav a:hover,
+.site-nav a.active {
+    color: var(--gold);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-login {
+    color: var(--primary);
+    font-weight: 600;
+    font-size: 14px;
+}
+
+.header-register {
+    padding: 10px 18px;
+    background: var(--primary);
+    color: white;
+    border-radius: 7px;
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.header-register:hover {
+    background: #333;
+}
+
+
+/* =========================================
+   4. MOBILE NAVIGATION
+========================================= */
+
+.menu-toggle {
+    display: none;
+    border: none;
+    background: transparent;
+    font-size: 25px;
+    color: var(--primary);
+}
+
+.mobile-menu {
+    display: none;
+    padding: 15px 5%;
+    background: white;
+    border-top: 1px solid var(--border);
+}
+
+.mobile-menu a {
+    display: block;
+    padding: 12px 0;
+    border-bottom: 1px solid #f1f1f1;
+    font-weight: 600;
+    color: #444;
+}
+
+.mobile-menu.active {
+    display: block;
+}
+
+
+/* =========================================
+   5. HERO SECTION
+========================================= */
+
+.hero {
+    background: var(--light-background);
+    padding: 90px 0;
+}
+
+.hero-container {
+    max-width: var(--container);
+    width: 90%;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 60px;
+}
+
+.hero-content {
+    max-width: 620px;
+}
+
+.hero-label {
+    display: inline-block;
+    color: var(--secondary);
+    background: #eee6d7;
+    padding: 7px 14px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+.hero h1 {
+    font-size: clamp(36px, 5vw, 60px);
+    line-height: 1.15;
+    letter-spacing: -1.5px;
+    margin-bottom: 22px;
+    color: var(--primary);
+}
+
+.hero h1 span {
+    color: var(--gold);
+}
+
+.hero p {
+    color: var(--muted);
+    font-size: 17px;
+    line-height: 1.8;
+    margin-bottom: 30px;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+.hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.hero-image img {
+    width: 100%;
+    max-width: 470px;
+    border-radius: 16px;
+    object-fit: cover;
+}
+
+
+/* =========================================
+   6. BUTTONS
+========================================= */
+
+.btn {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+
+    padding: 13px 23px;
+
+    border: 1px solid transparent;
+    border-radius: 8px;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    transition: 0.25s;
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #333;
+    transform: translateY(-2px);
+}
+
+.btn-secondary {
+    background: transparent;
+    border-color: #ccc;
+    color: var(--primary);
+}
+
+.btn-secondary:hover {
+    border-color: var(--gold);
+    color: var(--secondary);
+}
+
+.btn-gold {
+    background: var(--gold);
+    color: white;
+}
+
+.btn-gold:hover {
+    background: var(--secondary);
+}
+
+.btn-block {
+    width: 100%;
+}
+
+.btn-small {
+    padding: 9px 15px;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   7. COMMON SECTION
+========================================= */
+
+.section {
+    padding: 75px 0;
+}
+
+.section-light {
+    background: var(--light-background);
+}
+
+.section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.section-heading span {
+    color: var(--gold);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.section-heading h2 {
+    font-size: clamp(27px, 4vw, 38px);
+    line-height: 1.3;
+    margin: 10px 0;
+    color: var(--primary);
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   8. CATEGORY CARDS
+========================================= */
+
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.category-card {
+    background: white;
+    border: 1px solid var(--border);
+    padding: 28px 20px;
+    border-radius: var(--radius);
+    text-align: center;
+    transition: 0.25s;
+}
+
+.category-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.category-card img {
+    width: 55px;
+    height: 55px;
+    object-fit: contain;
+    margin: 0 auto 15px;
+}
+
+.category-card h3 {
+    font-size: 16px;
+    margin-bottom: 5px;
+}
+
+.category-card p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   9. BOOK GRID
+========================================= */
+
+.book-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+.book-card {
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    overflow: hidden;
+    transition: 0.25s;
+}
+
+.book-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.book-card-image {
+    height: 250px;
+    background: var(--light-background);
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.book-card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    padding: 10px;
+}
+
+.book-card-content {
+    padding: 18px;
+}
+
+.book-category {
+    color: var(--gold);
+    font-size: 11px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.book-card h3 {
+    font-size: 16px;
+    margin: 8px 0 5px;
+    line-height: 1.4;
+}
+
+.book-author {
+    color: var(--muted);
+    font-size: 12px;
+    margin-bottom: 12px;
+}
+
+.book-description {
+    color: #777;
+    font-size: 13px;
+    margin-bottom: 14px;
+}
+
+.book-price {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 15px;
+}
+
+.current-price {
+    color: var(--primary);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.old-price {
+    color: #999;
+    font-size: 13px;
+    text-decoration: line-through;
+}
+
+.book-card-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.book-card-actions .btn {
+    flex: 1;
+    padding: 10px 8px;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   10. WHY CHOOSE US
+========================================= */
+
+.features-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 25px;
+}
+
+.feature-card {
+    padding: 28px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background: white;
+}
+
+.feature-icon {
+    width: 48px;
+    height: 48px;
+    background: #f3eddf;
+    color: var(--secondary);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 10px;
+    font-size: 22px;
+    margin-bottom: 18px;
+}
+
+.feature-card h3 {
+    font-size: 17px;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+}
+
+
+/* =========================================
+   11. CTA SECTION
+========================================= */
+
+.cta-section {
+    background: var(--primary);
+    color: white;
+    padding: 65px 20px;
+    text-align: center;
+}
+
+.cta-section h2 {
+    font-size: clamp(27px, 4vw, 40px);
+    margin-bottom: 12px;
+}
+
+.cta-section p {
+    color: #ccc;
+    margin-bottom: 25px;
+}
+
+
+/* =========================================
+   12. PAGE HEADER / BREADCRUMB
+========================================= */
+
+.page-banner {
+    background: var(--light-background);
+    padding: 55px 0;
+    text-align: center;
+}
+
+.page-banner h1 {
+    font-size: clamp(28px, 4vw, 40px);
+    margin-bottom: 10px;
+}
+
+.page-banner p {
+    color: var(--muted);
+}
+
+.breadcrumb {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 12px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.breadcrumb a:hover {
+    color: var(--gold);
+}
+
+
+/* =========================================
+   13. SEARCH AND FILTERS
+========================================= */
+
+.search-filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.search-filter-bar input,
+.search-filter-bar select {
+    padding: 13px 15px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: white;
+    outline: none;
+    font-size: 14px;
+}
+
+.search-filter-bar input {
+    flex: 1;
+    min-width: 200px;
+}
+
+.search-filter-bar select:focus,
+.search-filter-bar input:focus {
+    border-color: var(--gold);
+}
+
+
+/* =========================================
+   14. FORMS
+========================================= */
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #333;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 13px 14px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    outline: none;
+    background: white;
+    font-size: 14px;
+    color: var(--text);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--gold);
+    box-shadow: 0 0 0 3px rgba(176, 139, 72, 0.1);
+}
+
+.form-error {
+    color: var(--danger);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.form-success {
+    color: var(--success);
+    font-size: 13px;
+    margin-top: 8px;
+}
+
+
+/* =========================================
+   15. ALERTS AND MESSAGES
+========================================= */
+
+.alert {
+    padding: 14px 16px;
+    border-radius: 8px;
+    margin-bottom: 18px;
+    font-size: 13px;
+}
+
+.alert-success {
+    background: #e7f6eb;
+    color: var(--success);
+}
+
+.alert-danger {
+    background: #fdeaea;
+    color: var(--danger);
+}
+
+.alert-warning {
+    background: #fff4d6;
+    color: #956500;
+}
+
+.alert-info {
+    background: #eaf2ff;
+    color: #2456a6;
+}
+
+
+/* =========================================
+   16. EMPTY AND LOADING STATES
+========================================= */
+
+.loading-state,
+.empty-state,
+.error-state {
+    text-align: center;
+    padding: 45px 20px;
+    color: var(--muted);
+}
+
+.empty-state h3,
+.error-state h3 {
+    margin-bottom: 8px;
+    color: var(--primary);
+}
+
+.error-state {
+    color: var(--danger);
+}
+
+
+/* =========================================
+   17. ABOUT / CONTENT PAGES
+========================================= */
+
+.content-section {
+    max-width: 850px;
+    margin: auto;
+    padding: 60px 0;
+}
+
+.content-section h2 {
+    font-size: 25px;
+    margin: 30px 0 12px;
+}
+
+.content-section h3 {
+    font-size: 18px;
+    margin: 22px 0 10px;
+}
+
+.content-section p {
+    color: #666;
+    line-height: 1.9;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   18. CONTACT SECTION
+========================================= */
+
+.contact-grid {
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    gap: 35px;
+}
+
+.contact-info-card,
+.contact-form-card {
+    padding: 28px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+}
+
+.contact-info-card h2,
+.contact-form-card h2 {
+    margin-bottom: 20px;
+}
+
+.contact-info-item {
+    margin-bottom: 20px;
+}
+
+.contact-info-item strong {
+    display: block;
+    margin-bottom: 5px;
+}
+
+.contact-info-item p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+
+/* =========================================
+   19. FOOTER
+========================================= */
+
+.site-footer {
+    background: #171717;
+    color: white;
+    padding: 60px 0 20px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 35px;
+    margin-bottom: 40px;
+}
+
+.footer-brand h2 {
+    font-size: 25px;
+    letter-spacing: 2px;
+    margin-bottom: 15px;
+}
+
+.footer-brand h2 span {
+    color: var(--gold);
+}
+
+.footer-brand p {
+    color: #aaa;
+    font-size: 13px;
+    line-height: 1.8;
+    max-width: 300px;
+}
+
+.footer-column h3 {
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.footer-column a {
+    display: block;
+    color: #aaa;
+    font-size: 13px;
+    margin-bottom: 12px;
+    transition: 0.2s;
+}
+
+.footer-column a:hover {
+    color: var(--gold);
+}
+
+.footer-bottom {
+    border-top: 1px solid #333;
+    padding-top: 20px;
+
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    color: #999;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   20. UTILITY CLASSES
+========================================= */
+
+.text-center {
+    text-align: center;
+}
+
+.text-muted {
+    color: var(--muted);
+}
+
+.text-gold {
+    color: var(--gold);
+}
+
+.text-danger {
+    color: var(--danger);
+}
+
+.text-success {
+    color: var(--success);
+}
+
+.mt-1 { margin-top: 10px; }
+.mt-2 { margin-top: 20px; }
+.mt-3 { margin-top: 30px; }
+
+.mb-1 { margin-bottom: 10px; }
+.mb-2 { margin-bottom: 20px; }
+.mb-3 { margin-bottom: 30px; }
+
+.w-100 {
+    width: 100%;
+}
+
+.shadow {
+    box-shadow: var(--shadow);
+}
+
+.rounded {
+    border-radius: var(--radius);
+}
+
+
+/* =========================================
+   21. ACCESSIBILITY
+========================================= */
+
+:focus-visible {
+    outline: 3px solid rgba(176, 139, 72, 0.5);
+    outline-offset: 3px;
+}
+
+::selection {
+    background: #ead9b7;
+    color: #171717;
+}
