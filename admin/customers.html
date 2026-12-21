@@ -1,0 +1,393 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Customers | READORA Admin</title>
+
+    <link rel="icon" href="../assets/favicon.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <style>
+        .customers-page {
+            padding: 35px;
+            max-width: 1500px;
+            margin: auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .page-heading p {
+            color: #777;
+            margin: 0;
+        }
+
+        .customer-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: #fff;
+            padding: 22px;
+            border-radius: 12px;
+            border: 1px solid #eee;
+        }
+
+        .stat-card span {
+            display: block;
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h2 {
+            font-size: 26px;
+            margin: 0;
+        }
+
+        .customers-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .customers-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .customers-filters input,
+        .customers-filters select {
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: #fff;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .customers-filters input {
+            min-width: 220px;
+            flex: 1;
+        }
+
+        .customers-filters input:focus,
+        .customers-filters select:focus {
+            border-color: #b08b48;
+        }
+
+        .admin-btn {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #171717;
+            color: #fff;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .admin-btn:hover {
+            background: #333;
+        }
+
+        .table-container {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .customers-table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 950px;
+        }
+
+        .customers-table th,
+        .customers-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .customers-table th {
+            background: #f8f7f4;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .customers-table td {
+            color: #333;
+        }
+
+        .customer-name {
+            font-weight: 600;
+            color: #171717;
+        }
+
+        .customer-email {
+            color: #777;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+
+        .customer-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+        }
+
+        .status-active {
+            background: #e7f6eb;
+            color: #21843c;
+        }
+
+        .status-inactive {
+            background: #f1f1f1;
+            color: #777;
+        }
+
+        .view-orders-btn {
+            display: inline-block;
+            padding: 8px 12px;
+            background: #f5f1e8;
+            color: #765a2d;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+        }
+
+        .view-orders-btn:hover {
+            background: #e9dfcc;
+        }
+
+        .empty-state,
+        .error-state,
+        .loading-state {
+            padding: 45px 20px;
+            text-align: center;
+            color: #777;
+        }
+
+        .error-state {
+            color: #b42318;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .customers-page {
+                padding: 20px 12px;
+            }
+
+            .customer-stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .customers-toolbar {
+                align-items: stretch;
+            }
+
+            .customers-filters {
+                flex-direction: column;
+            }
+
+            .customers-filters input,
+            .customers-filters select {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .customers-toolbar > button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+                <h2>READORA</h2>
+                <span>ADMIN PANEL</span>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="books.html">Books</a>
+                <a href="customers.html" class="active">Customers</a>
+                <a href="orders.html">Orders</a>
+                <a href="payments.html">Payments</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+
+            <button id="adminLogoutButton" class="admin-logout">
+                Logout
+            </button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <div class="customers-page">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Customers</h1>
+                        <p>Manage and monitor your registered customers.</p>
+                    </div>
+
+                    <button class="admin-btn" id="refreshCustomers">
+                        Refresh Customers
+                    </button>
+                </div>
+
+                <!-- Customer Statistics -->
+                <section class="customer-stats">
+
+                    <div class="stat-card">
+                        <span>Total Customers</span>
+                        <h2 id="totalCustomers">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Active Customers</span>
+                        <h2 id="activeCustomers">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Customers With Purchases</span>
+                        <h2 id="customersWithPurchases">0</h2>
+                    </div>
+
+                </section>
+
+                <!-- Search and Filters -->
+                <section class="customers-toolbar">
+
+                    <div class="customers-filters">
+
+                        <input
+                            type="search"
+                            id="customerSearch"
+                            placeholder="Search by name, email or phone..."
+                        >
+
+                        <select id="customerStatusFilter">
+                            <option value="all">All Customers</option>
+                            <option value="active">Active Customers</option>
+                            <option value="inactive">No Purchases</option>
+                        </select>
+
+                    </div>
+
+                </section>
+
+                <!-- Customers Table -->
+                <section class="table-container">
+
+                    <table class="customers-table">
+
+                        <thead>
+                            <tr>
+                                <th>Customer</th>
+                                <th>Phone</th>
+                                <th>Joined On</th>
+                                <th>Books Purchased</th>
+                                <th>Total Spent</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="customersTableBody">
+
+                            <tr>
+                                <td colspan="7" class="loading-state">
+                                    Loading customers...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <!-- Empty State -->
+                    <div id="emptyCustomers" class="empty-state hidden">
+                        <h3>No Customers Found</h3>
+                        <p>Registered customers will appear here.</p>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="customersError" class="error-state hidden">
+                        <h3>Unable to Load Customers</h3>
+                        <p>Please check your connection and try again.</p>
+                        <button class="admin-btn" id="retryCustomers">
+                            Try Again
+                        </button>
+                    </div>
+
+                </section>
+
+                <p id="customerCount" style="margin-top: 18px; color: #777; font-size: 13px;">
+                    Showing 0 customers
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase.js"></script>
+
+    <script src="../js/admin/admin-auth.js"></script>
+    <script src="../js/admin/customer-management.js"></script>
+
+</body>
+</html>
