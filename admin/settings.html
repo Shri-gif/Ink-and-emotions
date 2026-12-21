@@ -1,0 +1,613 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Settings | READORA Admin</title>
+
+    <link rel="icon" href="../assets/favicon.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <style>
+        .settings-page {
+            max-width: 1200px;
+            padding: 35px;
+            margin: auto;
+        }
+
+        .page-heading {
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .page-heading p {
+            color: #777;
+            margin: 0;
+        }
+
+        .settings-section {
+            background: #fff;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 22px;
+        }
+
+        .settings-section h2 {
+            font-size: 19px;
+            margin-bottom: 7px;
+        }
+
+        .section-description {
+            color: #777;
+            font-size: 13px;
+            margin-bottom: 22px;
+        }
+
+        .settings-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .form-group.full-width {
+            grid-column: 1 / -1;
+        }
+
+        .form-group label {
+            font-size: 13px;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 14px;
+            outline: none;
+            background: #fff;
+        }
+
+        .form-group textarea {
+            min-height: 90px;
+            resize: vertical;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: #b08b48;
+        }
+
+        .form-help {
+            color: #888;
+            font-size: 11px;
+        }
+
+        .toggle-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            padding: 16px 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .toggle-row:last-child {
+            border-bottom: none;
+        }
+
+        .toggle-info strong {
+            display: block;
+            font-size: 14px;
+            margin-bottom: 5px;
+        }
+
+        .toggle-info small {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .toggle-switch {
+            width: 46px;
+            height: 25px;
+            position: relative;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            inset: 0;
+            background: #ccc;
+            border-radius: 30px;
+            transition: 0.2s;
+        }
+
+        .toggle-slider::before {
+            content: "";
+            position: absolute;
+            height: 19px;
+            width: 19px;
+            left: 3px;
+            bottom: 3px;
+            background: white;
+            border-radius: 50%;
+            transition: 0.2s;
+        }
+
+        .toggle-switch input:checked + .toggle-slider {
+            background: #21843c;
+        }
+
+        .toggle-switch input:checked + .toggle-slider::before {
+            transform: translateX(21px);
+        }
+
+        .gateway-status {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            background: #fff4d6;
+            color: #956500;
+        }
+
+        .security-notice {
+            padding: 15px;
+            background: #fff8e8;
+            border: 1px solid #f0dfb8;
+            border-radius: 8px;
+            color: #765a2d;
+            font-size: 13px;
+            line-height: 1.6;
+        }
+
+        .settings-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: 30px;
+        }
+
+        .admin-btn {
+            padding: 12px 20px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .save-btn {
+            background: #171717;
+            color: #fff;
+        }
+
+        .save-btn:hover {
+            background: #333;
+        }
+
+        .reset-btn {
+            background: #eee;
+            color: #333;
+        }
+
+        .settings-message {
+            display: none;
+            padding: 13px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+        }
+
+        .settings-message.success {
+            display: block;
+            background: #e7f6eb;
+            color: #21843c;
+        }
+
+        .settings-message.error {
+            display: block;
+            background: #fdeaea;
+            color: #b42318;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 768px) {
+            .settings-page {
+                padding: 20px 12px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .settings-section {
+                padding: 18px;
+            }
+
+            .settings-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .form-group.full-width {
+                grid-column: auto;
+            }
+
+            .settings-actions {
+                flex-direction: column;
+            }
+
+            .settings-actions button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+                <h2>READORA</h2>
+                <span>ADMIN PANEL</span>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="books.html">Books</a>
+                <a href="customers.html">Customers</a>
+                <a href="orders.html">Orders</a>
+                <a href="payments.html">Payments</a>
+                <a href="settings.html" class="active">Settings</a>
+            </nav>
+
+            <button id="adminLogoutButton" class="admin-logout">
+                Logout
+            </button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <div class="settings-page">
+
+                <div class="page-heading">
+                    <h1>Store Settings</h1>
+                    <p>Manage your e-book store configuration.</p>
+                </div>
+
+                <div id="settingsMessage" class="settings-message"></div>
+
+                <form id="settingsForm">
+
+                    <!-- Store Information -->
+                    <section class="settings-section">
+
+                        <h2>Store Information</h2>
+                        <p class="section-description">
+                            Basic information displayed on your website.
+                        </p>
+
+                        <div class="settings-grid">
+
+                            <div class="form-group">
+                                <label for="storeName">Store Name</label>
+                                <input
+                                    type="text"
+                                    id="storeName"
+                                    name="storeName"
+                                    value="READORA"
+                                    required
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="storeEmail">Support Email</label>
+                                <input
+                                    type="email"
+                                    id="storeEmail"
+                                    name="storeEmail"
+                                    placeholder="support@example.com"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="storePhone">Support Phone</label>
+                                <input
+                                    type="tel"
+                                    id="storePhone"
+                                    name="storePhone"
+                                    placeholder="+91 XXXXX XXXXX"
+                                >
+                            </div>
+
+                            <div class="form-group">
+                                <label for="storeWebsite">Website URL</label>
+                                <input
+                                    type="url"
+                                    id="storeWebsite"
+                                    name="storeWebsite"
+                                    placeholder="https://example.com"
+                                >
+                            </div>
+
+                            <div class="form-group full-width">
+                                <label for="storeDescription">Store Description</label>
+                                <textarea
+                                    id="storeDescription"
+                                    name="storeDescription"
+                                    placeholder="Write a short description about your store..."
+                                ></textarea>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Pricing Settings -->
+                    <section class="settings-section">
+
+                        <h2>Pricing & Currency</h2>
+                        <p class="section-description">
+                            Configure your store's default pricing settings.
+                        </p>
+
+                        <div class="settings-grid">
+
+                            <div class="form-group">
+                                <label for="storeCurrency">Default Currency</label>
+                                <select id="storeCurrency" name="storeCurrency">
+                                    <option value="INR">INR - Indian Rupee (₹)</option>
+                                    <option value="USD">USD - US Dollar ($)</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="currencySymbol">Currency Symbol</label>
+                                <input
+                                    type="text"
+                                    id="currencySymbol"
+                                    name="currencySymbol"
+                                    value="₹"
+                                    maxlength="5"
+                                >
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Book Settings -->
+                    <section class="settings-section">
+
+                        <h2>Book Settings</h2>
+                        <p class="section-description">
+                            Configure free preview and book access settings.
+                        </p>
+
+                        <div class="settings-grid">
+
+                            <div class="form-group">
+                                <label for="previewPages">Free Preview Pages</label>
+                                <input
+                                    type="number"
+                                    id="previewPages"
+                                    name="previewPages"
+                                    value="5"
+                                    min="1"
+                                    max="20"
+                                    required
+                                >
+                                <span class="form-help">
+                                    Default number of pages available before purchase.
+                                </span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="maxUploadSize">Maximum PDF Upload Size (MB)</label>
+                                <input
+                                    type="number"
+                                    id="maxUploadSize"
+                                    name="maxUploadSize"
+                                    value="50"
+                                    min="1"
+                                    max="500"
+                                >
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                    <!-- Payment Settings -->
+                    <section class="settings-section">
+
+                        <h2>Payment Configuration</h2>
+                        <p class="section-description">
+                            View payment gateway configuration status.
+                        </p>
+
+                        <div class="settings-grid">
+
+                            <div class="form-group">
+                                <label>Razorpay</label>
+                                <div>
+                                    <span class="gateway-status" id="razorpayStatus">
+                                        Checking configuration
+                                    </span>
+                                </div>
+                                <span class="form-help">
+                                    Payment credentials must be configured securely on the server.
+                                </span>
+                            </div>
+
+                            <div class="form-group">
+                                <label>Stripe</label>
+                                <div>
+                                    <span class="gateway-status" id="stripeStatus">
+                                        Not configured
+                                    </span>
+                                </div>
+                                <span class="form-help">
+                                    International payment support can be enabled later.
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="security-notice" style="margin-top: 20px;">
+                            <strong>Security Warning:</strong>
+                            Never enter payment secret keys, webhook secrets or
+                            Supabase Service Role Keys in this page or frontend
+                            JavaScript. Configure them using secure Supabase
+                            Edge Function environment secrets.
+                        </div>
+
+                    </section>
+
+                    <!-- Website Controls -->
+                    <section class="settings-section">
+
+                        <h2>Website Controls</h2>
+                        <p class="section-description">
+                            Manage selected store features.
+                        </p>
+
+                        <div class="toggle-row">
+
+                            <div class="toggle-info">
+                                <strong>Enable New Registrations</strong>
+                                <small>Allow new customers to create accounts.</small>
+                            </div>
+
+                            <label class="toggle-switch">
+                                <input
+                                    type="checkbox"
+                                    id="registrationEnabled"
+                                    name="registrationEnabled"
+                                    checked
+                                >
+                                <span class="toggle-slider"></span>
+                            </label>
+
+                        </div>
+
+                        <div class="toggle-row">
+
+                            <div class="toggle-info">
+                                <strong>Enable Book Purchases</strong>
+                                <small>Allow customers to purchase published books.</small>
+                            </div>
+
+                            <label class="toggle-switch">
+                                <input
+                                    type="checkbox"
+                                    id="purchasesEnabled"
+                                    name="purchasesEnabled"
+                                    checked
+                                >
+                                <span class="toggle-slider"></span>
+                            </label>
+
+                        </div>
+
+                        <div class="toggle-row">
+
+                            <div class="toggle-info">
+                                <strong>Maintenance Mode</strong>
+                                <small>Show a maintenance message to website visitors.</small>
+                            </div>
+
+                            <label class="toggle-switch">
+                                <input
+                                    type="checkbox"
+                                    id="maintenanceMode"
+                                    name="maintenanceMode"
+                                >
+                                <span class="toggle-slider"></span>
+                            </label>
+
+                        </div>
+
+                        <p class="form-help" style="margin-top: 15px;">
+                            These controls only take effect after the settings
+                            backend is implemented and connected.
+                        </p>
+
+                    </section>
+
+                    <!-- Actions -->
+                    <div class="settings-actions">
+
+                        <button
+                            type="reset"
+                            class="admin-btn reset-btn"
+                            id="resetSettings"
+                        >
+                            Reset Changes
+                        </button>
+
+                        <button
+                            type="submit"
+                            class="admin-btn save-btn"
+                            id="saveSettings"
+                        >
+                            Save Settings
+                        </button>
+
+                    </div>
+
+                </form>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase.js"></script>
+
+    <script src="../js/admin/admin-auth.js"></script>
+    <script src="../js/admin/settings.js"></script>
+
+</body>
+</html>
