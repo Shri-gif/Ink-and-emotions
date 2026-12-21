@@ -1,0 +1,498 @@
+
+/* =========================================
+   READORA - MY LIBRARY STYLES
+   File: css/library.css
+========================================= */
+
+:root {
+    --library-primary: #171717;
+    --library-gold: #c49a45;
+    --library-bg: #f8f7f4;
+    --library-text: #292929;
+    --library-muted: #777777;
+    --library-border: #e8e5df;
+}
+
+/* =========================================
+   LIBRARY SECTION
+========================================= */
+
+.library-section {
+    min-height: 70vh;
+    padding: 55px 0 75px;
+    background: var(--library-bg);
+}
+
+.library-header {
+    margin-bottom: 35px;
+}
+
+.library-header h1 {
+    margin-bottom: 10px;
+    color: var(--library-text);
+    font-size: 32px;
+    font-weight: 800;
+}
+
+.library-header p {
+    color: var(--library-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   LIBRARY STATISTICS
+========================================= */
+
+.library-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 18px;
+    margin-bottom: 35px;
+}
+
+.library-stat-card {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 22px;
+    border: 1px solid var(--library-border);
+    border-radius: 12px;
+    background: #ffffff;
+}
+
+.library-stat-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    border-radius: 11px;
+    background: #f7f1e5;
+    color: var(--library-gold);
+    font-size: 21px;
+}
+
+.library-stat-info span {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--library-muted);
+    font-size: 12px;
+}
+
+.library-stat-info strong {
+    color: var(--library-text);
+    font-size: 23px;
+    font-weight: 800;
+}
+
+/* =========================================
+   LIBRARY TOOLBAR
+========================================= */
+
+.library-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.library-toolbar h2 {
+    color: var(--library-text);
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.library-search {
+    width: 100%;
+    max-width: 310px;
+}
+
+.library-search input {
+    width: 100%;
+    height: 45px;
+    padding: 0 15px;
+    border: 1px solid var(--library-border);
+    border-radius: 8px;
+    outline: none;
+    background: #ffffff;
+    color: var(--library-text);
+    font-size: 13px;
+}
+
+.library-search input:focus {
+    border-color: var(--library-gold);
+    box-shadow: 0 0 0 3px rgba(196, 154, 69, 0.1);
+}
+
+.library-search input::placeholder {
+    color: #aaaaaa;
+}
+
+/* =========================================
+   PURCHASED BOOK GRID
+========================================= */
+
+.library-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.library-book-card {
+    overflow: hidden;
+    border: 1px solid var(--library-border);
+    border-radius: 12px;
+    background: #ffffff;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.library-book-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.07);
+}
+
+/* BOOK COVER */
+
+.library-book-cover {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 220px;
+    overflow: hidden;
+    padding: 12px;
+    background: #f3f0e9;
+}
+
+.library-book-cover img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.library-book-card:hover .library-book-cover img {
+    transform: scale(1.04);
+}
+
+.library-owned-badge {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    padding: 6px 10px;
+    border-radius: 5px;
+    background: #e8f6ec;
+    color: #258044;
+    font-size: 10px;
+    font-weight: 750;
+    text-transform: uppercase;
+}
+
+/* BOOK CONTENT */
+
+.library-book-content {
+    padding: 17px;
+}
+
+.library-book-category {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--library-gold);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.library-book-content h3 {
+    margin-bottom: 8px;
+    color: var(--library-text);
+    font-size: 16px;
+    font-weight: 750;
+    line-height: 1.4;
+}
+
+.library-book-author {
+    margin-bottom: 13px;
+    color: var(--library-muted);
+    font-size: 12px;
+}
+
+.library-purchase-date {
+    padding-top: 11px;
+    border-top: 1px solid var(--library-border);
+    color: var(--library-muted);
+    font-size: 11px;
+}
+
+/* =========================================
+   LIBRARY ACTION BUTTONS
+========================================= */
+
+.library-book-actions {
+    display: flex;
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.library-read-btn,
+.library-download-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 39px;
+    padding: 0 12px;
+    border-radius: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.library-read-btn {
+    flex: 1;
+    border: 1px solid var(--library-primary);
+    background: var(--library-primary);
+    color: #ffffff;
+}
+
+.library-read-btn:hover {
+    border-color: var(--library-gold);
+    background: var(--library-gold);
+    color: #ffffff;
+}
+
+.library-download-btn {
+    border: 1px solid var(--library-border);
+    background: #ffffff;
+    color: var(--library-text);
+}
+
+.library-download-btn:hover {
+    border-color: var(--library-gold);
+    color: var(--library-gold);
+}
+
+/* =========================================
+   EMPTY LIBRARY
+========================================= */
+
+.library-empty {
+    padding: 65px 20px;
+    border: 1px dashed var(--library-border);
+    border-radius: 13px;
+    background: #ffffff;
+    text-align: center;
+}
+
+.library-empty-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 75px;
+    height: 75px;
+    margin: 0 auto 20px;
+    border-radius: 50%;
+    background: #f7f1e5;
+    color: var(--library-gold);
+    font-size: 30px;
+}
+
+.library-empty h3 {
+    margin-bottom: 10px;
+    color: var(--library-text);
+    font-size: 22px;
+    font-weight: 750;
+}
+
+.library-empty p {
+    max-width: 430px;
+    margin: 0 auto 22px;
+    color: var(--library-muted);
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.library-browse-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 0 22px;
+    border-radius: 8px;
+    background: var(--library-primary);
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.2s ease;
+}
+
+.library-browse-btn:hover {
+    background: var(--library-gold);
+    color: #ffffff;
+}
+
+/* =========================================
+   LOADING STATE
+========================================= */
+
+.library-loading {
+    padding: 50px 20px;
+    text-align: center;
+    color: var(--library-muted);
+    font-size: 14px;
+}
+
+.library-loading-spinner {
+    width: 35px;
+    height: 35px;
+    margin: 0 auto 15px;
+    border: 3px solid #e9e5dc;
+    border-top-color: var(--library-gold);
+    border-radius: 50%;
+    animation: library-spin 0.8s linear infinite;
+}
+
+@keyframes library-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   ERROR STATE
+========================================= */
+
+.library-error {
+    padding: 35px 20px;
+    border: 1px solid #ffd1d1;
+    border-radius: 10px;
+    background: #fff4f4;
+    color: #b52b2b;
+    text-align: center;
+}
+
+.library-error p {
+    margin-bottom: 15px;
+    font-size: 13px;
+}
+
+.library-error button {
+    padding: 10px 18px;
+    border: none;
+    border-radius: 7px;
+    background: var(--library-primary);
+    color: #ffffff;
+    cursor: pointer;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+    .library-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .library-section {
+        padding: 40px 0 55px;
+    }
+
+    .library-header h1 {
+        font-size: 27px;
+    }
+
+    .library-stats {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 10px;
+    }
+
+    .library-stat-card {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+        padding: 15px;
+    }
+
+    .library-stat-icon {
+        width: 40px;
+        height: 40px;
+        font-size: 18px;
+    }
+
+    .library-stat-info strong {
+        font-size: 20px;
+    }
+
+    .library-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+
+    .library-book-cover {
+        height: 190px;
+    }
+
+    .library-toolbar {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .library-search {
+        max-width: 100%;
+    }
+}
+
+@media (max-width: 480px) {
+    .library-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .library-stat-card {
+        flex-direction: row;
+        align-items: center;
+    }
+
+    .library-grid {
+        gap: 11px;
+    }
+
+    .library-book-cover {
+        height: 155px;
+    }
+
+    .library-book-content {
+        padding: 12px;
+    }
+
+    .library-book-content h3 {
+        font-size: 14px;
+    }
+
+    .library-book-actions {
+        flex-direction: column;
+    }
+
+    .library-read-btn,
+    .library-download-btn {
+        width: 100%;
+        min-height: 36px;
+    }
+
+    .library-empty {
+        padding: 45px 15px;
+    }
+
+    .library-empty h3 {
+        font-size: 19px;
+    }
+}
