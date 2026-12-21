@@ -1,0 +1,304 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Explore book details, read a free preview and purchase your next e-book.">
+    <title>Book Details | READORA</title>
+
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/book-details.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a href="index.html" class="logo">
+                READORA<span>.</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="books.html">Explore Books</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+                <a href="my-library.html" class="nav-library">My Library</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="login.html" class="btn btn-outline" id="loginLink">
+                    Login
+                </a>
+
+                <a href="register.html" class="btn btn-primary" id="registerLink">
+                    Sign Up
+                </a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    ☰
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- BREADCRUMB -->
+    <section class="breadcrumb-section">
+        <div class="container">
+            <p>
+                <a href="index.html">Home</a>
+                <span>/</span>
+                <a href="books.html">Books</a>
+                <span>/</span>
+                <span id="breadcrumbBook">Book Details</span>
+            </p>
+        </div>
+    </section>
+
+
+    <!-- BOOK DETAILS -->
+    <main class="book-details-section">
+        <div class="container">
+
+            <div id="bookLoading" class="book-loading">
+                Loading book details...
+            </div>
+
+            <div id="bookError" class="book-error" style="display:none;">
+                <h2>Book Not Found</h2>
+                <p>This book may have been removed or is currently unavailable.</p>
+                <a href="books.html" class="btn btn-primary">Explore Books</a>
+            </div>
+
+
+            <div class="book-details-grid" id="bookDetails" style="display:none;">
+
+                <!-- BOOK COVER -->
+                <div class="book-cover-column">
+
+                    <div class="book-cover-wrapper">
+                        <img
+                            id="bookCover"
+                            src="assets/images/book-placeholder.png"
+                            alt="Book Cover"
+                        >
+                    </div>
+
+                    <div class="preview-notice">
+                        <span class="preview-icon">📖</span>
+                        <div>
+                            <strong>Free Preview Available</strong>
+                            <p>Read the first 5 pages before purchasing.</p>
+                        </div>
+                    </div>
+
+                </div>
+
+
+                <!-- BOOK INFORMATION -->
+                <div class="book-info-column">
+
+                    <div class="book-category" id="bookCategory">
+                        CATEGORY
+                    </div>
+
+                    <h1 id="bookTitle">Book Title</h1>
+
+                    <p class="book-author">
+                        By <span id="bookAuthor">Author Name</span>
+                    </p>
+
+                    <div class="book-rating" id="bookRating" style="display:none;">
+                        <span>★</span>
+                        <span id="ratingValue">4.8</span>
+                        <span class="rating-label">Reader Rating</span>
+                    </div>
+
+                    <div class="book-price-box">
+
+                        <div class="price-details">
+                            <span class="price-label">Price</span>
+
+                            <div class="price-line">
+                                <span class="current-price" id="bookPrice">₹0</span>
+                                <span class="original-price" id="bookMrp"></span>
+                            </div>
+
+                            <span class="discount-label" id="bookDiscount"></span>
+                        </div>
+
+                        <div class="digital-badge">
+                            DIGITAL E-BOOK
+                        </div>
+
+                    </div>
+
+
+                    <div class="book-description">
+                        <h3>About This Book</h3>
+                        <p id="bookDescription">
+                            Book description will appear here.
+                        </p>
+                    </div>
+
+
+                    <div class="book-meta">
+
+                        <div class="meta-item">
+                            <span class="meta-label">Language</span>
+                            <strong id="bookLanguage">English</strong>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-label">Pages</span>
+                            <strong id="bookPages">--</strong>
+                        </div>
+
+                        <div class="meta-item">
+                            <span class="meta-label">Format</span>
+                            <strong>PDF</strong>
+                        </div>
+
+                    </div>
+
+
+                    <div class="book-purchase-actions">
+
+                        <button
+                            type="button"
+                            class="btn btn-primary buy-now-btn"
+                            id="buyNowBtn"
+                        >
+                            Buy Now
+                        </button>
+
+                        <button
+                            type="button"
+                            class="btn btn-outline preview-btn"
+                            id="previewBtn"
+                        >
+                            Read Free Preview
+                        </button>
+
+                    </div>
+
+                    <p class="secure-purchase-note">
+                        🔒 Secure payment · Instant library access after verified payment
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+
+    <!-- PREVIEW SECTION -->
+    <section class="book-preview-section" id="previewSection" style="display:none;">
+        <div class="container">
+
+            <div class="preview-heading">
+                <div>
+                    <span class="section-eyebrow">TRY BEFORE YOU BUY</span>
+                    <h2>Read the Free Preview</h2>
+                    <p>Explore the first five pages of this book for free.</p>
+                </div>
+
+                <span class="preview-page-limit">5 Pages Free</span>
+            </div>
+
+            <div class="preview-frame-wrapper">
+                <iframe
+                    id="previewFrame"
+                    title="Free Book Preview"
+                    src="about:blank"
+                    loading="lazy"
+                ></iframe>
+            </div>
+
+            <p class="preview-footer-note">
+                This preview is provided for reading purposes only.
+                Purchase the complete book to access all pages.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- RELATED BOOKS -->
+    <section class="related-books-section">
+        <div class="container">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">KEEP EXPLORING</span>
+                    <h2>You May Also Like</h2>
+                </div>
+
+                <a href="books.html" class="text-link">View All Books →</a>
+            </div>
+
+            <div class="book-grid" id="relatedBooks">
+                <!-- Related books will load dynamically -->
+            </div>
+
+        </div>
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container footer-container">
+
+            <div class="footer-brand">
+                <a href="index.html" class="logo footer-logo">
+                    READORA<span>.</span>
+                </a>
+
+                <p>
+                    Discover knowledge, explore ideas and read more
+                    with your digital library.
+                </p>
+            </div>
+
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <a href="books.html">All Books</a>
+                <a href="my-library.html">My Library</a>
+                <a href="about.html">About Us</a>
+            </div>
+
+            <div class="footer-links">
+                <h4>Support</h4>
+                <a href="contact.html">Contact Us</a>
+                <a href="login.html">Login</a>
+                <a href="register.html">Create Account</a>
+            </div>
+
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 READORA. All rights reserved.</p>
+        </div>
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/books.js"></script>
+    <script src="js/book-details.js"></script>
+
+</body>
+</html>
