@@ -1,0 +1,359 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Securely purchase your READORA e-book.">
+
+    <title>Checkout | READORA</title>
+
+    <link rel="icon" href="assets/favicon.ico">
+
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="checkout-page">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a href="index.html" class="logo">
+                READORA<span>.</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="books.html">Explore Books</a>
+                <a href="my-library.html">My Library</a>
+            </nav>
+
+            <div class="header-actions">
+
+                <a href="my-library.html" class="btn btn-outline">
+                    My Library
+                </a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    ☰
+                </button>
+
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- CHECKOUT HERO -->
+    <section class="checkout-hero">
+        <div class="container">
+
+            <span class="section-eyebrow">SECURE CHECKOUT</span>
+
+            <h1>Complete Your Purchase<span>.</span></h1>
+
+            <p>
+                You're just one step away from adding this book to your library.
+            </p>
+
+        </div>
+    </section>
+
+
+    <!-- CHECKOUT CONTENT -->
+    <main class="checkout-section">
+
+        <div class="container">
+
+            <!-- LOADING -->
+            <div id="checkoutLoading" class="checkout-loading">
+                Loading your order...
+            </div>
+
+
+            <!-- ERROR -->
+            <div id="checkoutError" class="checkout-message error-message" style="display:none;">
+
+                <h3>Unable to Continue</h3>
+
+                <p id="checkoutErrorText">
+                    We couldn't load your order details.
+                </p>
+
+                <a href="books.html" class="btn btn-primary">
+                    Browse Books
+                </a>
+
+            </div>
+
+
+            <!-- CHECKOUT GRID -->
+            <div class="checkout-grid" id="checkoutContent" style="display:none;">
+
+                <!-- CUSTOMER DETAILS -->
+                <section class="checkout-card customer-details-card">
+
+                    <div class="checkout-card-heading">
+                        <span class="step-number">01</span>
+
+                        <div>
+                            <h2>Customer Details</h2>
+                            <p>Confirm your account information.</p>
+                        </div>
+                    </div>
+
+
+                    <form id="checkoutForm">
+
+                        <div class="form-group">
+
+                            <label for="customerName">
+                                Full Name
+                            </label>
+
+                            <input
+                                type="text"
+                                id="customerName"
+                                name="customerName"
+                                placeholder="Your full name"
+                                autocomplete="name"
+                                required
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="customerEmail">
+                                Email Address
+                            </label>
+
+                            <input
+                                type="email"
+                                id="customerEmail"
+                                name="customerEmail"
+                                placeholder="Your email address"
+                                autocomplete="email"
+                                required
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="form-group">
+
+                            <label for="customerPhone">
+                                Mobile Number
+                            </label>
+
+                            <input
+                                type="tel"
+                                id="customerPhone"
+                                name="customerPhone"
+                                placeholder="Your mobile number"
+                                autocomplete="tel"
+                                readonly
+                            >
+
+                        </div>
+
+
+                        <div class="checkout-account-note">
+                            <span>ℹ️</span>
+
+                            <p>
+                                Your purchase will be linked to this READORA account.
+                            </p>
+                        </div>
+
+                    </form>
+
+                </section>
+
+
+                <!-- ORDER SUMMARY -->
+                <aside class="checkout-card order-summary-card">
+
+                    <div class="checkout-card-heading">
+                        <span class="step-number">02</span>
+
+                        <div>
+                            <h2>Order Summary</h2>
+                            <p>Review your selected book.</p>
+                        </div>
+                    </div>
+
+
+                    <div class="checkout-book" id="checkoutBook">
+
+                        <div class="checkout-book-cover">
+
+                            <img
+                                id="checkoutBookCover"
+                                src="assets/images/book-placeholder.png"
+                                alt="Selected book cover"
+                            >
+
+                        </div>
+
+
+                        <div class="checkout-book-info">
+
+                            <h3 id="checkoutBookTitle">
+                                Book Title
+                            </h3>
+
+                            <p id="checkoutBookAuthor">
+                                Author Name
+                            </p>
+
+                            <span class="digital-book-label">
+                                DIGITAL E-BOOK · PDF
+                            </span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="order-price-details">
+
+                        <div class="price-row">
+                            <span>Book Price</span>
+                            <strong id="checkoutBookPrice">₹0.00</strong>
+                        </div>
+
+                        <div class="price-row">
+                            <span>Discount</span>
+                            <strong id="checkoutDiscount">₹0.00</strong>
+                        </div>
+
+                        <div class="price-row">
+                            <span>Taxes</span>
+                            <strong id="checkoutTax">₹0.00</strong>
+                        </div>
+
+                        <div class="price-divider"></div>
+
+                        <div class="price-row total-price-row">
+                            <span>Total Amount</span>
+                            <strong id="checkoutTotal">₹0.00</strong>
+                        </div>
+
+                    </div>
+
+
+                    <!-- TERMS -->
+                    <div class="checkout-terms">
+
+                        <label class="checkbox-label">
+
+                            <input
+                                type="checkbox"
+                                id="agreeTerms"
+                                required
+                            >
+
+                            <span>
+                                I agree to the
+                                <a href="terms.html" target="_blank">Terms & Conditions</a>
+                                and digital product purchase policy.
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <!-- PAYMENT MESSAGE -->
+                    <div
+                        id="paymentMessage"
+                        class="checkout-message"
+                        role="alert"
+                        aria-live="polite"
+                        style="display:none;"
+                    ></div>
+
+
+                    <!-- PAYMENT BUTTON -->
+                    <button
+                        type="button"
+                        class="btn btn-primary payment-btn"
+                        id="payNowBtn"
+                        disabled
+                    >
+                        Pay Securely
+                    </button>
+
+
+                    <div class="payment-security">
+
+                        <span>🔒</span>
+
+                        <div>
+                            <strong>Secure Payment</strong>
+
+                            <p>
+                                Your payment is processed through a secure payment gateway.
+                            </p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="payment-methods">
+
+                        <span>SUPPORTED PAYMENT METHODS</span>
+
+                        <div class="payment-method-list">
+                            <span>UPI</span>
+                            <span>Cards</span>
+                            <span>Net Banking</span>
+                            <span>Wallets</span>
+                        </div>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="auth-footer">
+
+        <div class="container">
+
+            <p>© 2026 READORA. All rights reserved.</p>
+
+            <a href="books.html">
+                Continue Exploring
+            </a>
+
+        </div>
+
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/checkout.js"></script>
+    <script src="js/payment.js"></script>
+
+</body>
+</html>
