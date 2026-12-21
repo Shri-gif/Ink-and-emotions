@@ -1,0 +1,601 @@
+
+/* =========================================
+   READORA - RESPONSIVE STYLESHEET
+   File: css/responsive.css
+========================================= */
+
+
+/* =========================================
+   1. LARGE TABLETS / SMALL LAPTOPS
+========================================= */
+
+@media (max-width: 1100px) {
+
+    .container {
+        width: 92%;
+    }
+
+    .header-container {
+        width: 92%;
+        gap: 15px;
+    }
+
+    .site-nav {
+        gap: 18px;
+    }
+
+    .hero-container {
+        gap: 35px;
+    }
+
+    .book-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .category-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 15px;
+    }
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+}
+
+
+/* =========================================
+   2. TABLETS
+========================================= */
+
+@media (max-width: 900px) {
+
+    /* Header */
+
+    .header-container {
+        min-height: 68px;
+    }
+
+    .logo {
+        font-size: 24px;
+    }
+
+    .site-nav {
+        gap: 13px;
+    }
+
+    .site-nav a {
+        font-size: 12px;
+    }
+
+    .header-register {
+        padding: 9px 13px;
+        font-size: 12px;
+    }
+
+
+    /* Hero */
+
+    .hero {
+        padding: 65px 0;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr 0.8fr;
+        gap: 25px;
+    }
+
+    .hero h1 {
+        font-size: 42px;
+    }
+
+    .hero p {
+        font-size: 15px;
+    }
+
+
+    /* Book Grid */
+
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 18px;
+    }
+
+    .book-card-image {
+        height: 230px;
+    }
+
+
+    /* Categories */
+
+    .category-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* Features */
+
+    .features-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+
+    /* Contact */
+
+    .contact-grid {
+        grid-template-columns: 1fr;
+    }
+
+
+    /* Footer */
+
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px;
+    }
+
+}
+
+
+/* =========================================
+   3. MOBILE NAVIGATION
+========================================= */
+
+@media (max-width: 768px) {
+
+    .header-container {
+        min-height: 65px;
+    }
+
+    .site-nav {
+        display: none;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .header-actions {
+        gap: 9px;
+    }
+
+    .header-login {
+        font-size: 12px;
+    }
+
+    .header-register {
+        padding: 8px 12px;
+        font-size: 11px;
+    }
+
+    .mobile-menu {
+        display: none;
+    }
+
+    .mobile-menu.active {
+        display: block;
+    }
+
+}
+
+
+/* =========================================
+   4. MOBILE HERO
+========================================= */
+
+@media (max-width: 768px) {
+
+    .hero {
+        padding: 50px 0;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 35px;
+    }
+
+    .hero-content {
+        max-width: 100%;
+    }
+
+    .hero h1 {
+        font-size: clamp(34px, 9vw, 45px);
+        letter-spacing: -1px;
+    }
+
+    .hero p {
+        font-size: 14px;
+        line-height: 1.8;
+    }
+
+    .hero-actions {
+        justify-content: center;
+    }
+
+    .hero-image img {
+        max-width: 380px;
+        width: 90%;
+    }
+
+}
+
+
+/* =========================================
+   5. MOBILE SECTIONS
+========================================= */
+
+@media (max-width: 768px) {
+
+    .section {
+        padding: 50px 0;
+    }
+
+    .section-heading {
+        margin-bottom: 30px;
+    }
+
+    .section-heading h2 {
+        font-size: 27px;
+    }
+
+    .section-heading p {
+        font-size: 13px;
+    }
+
+    .page-banner {
+        padding: 40px 0;
+    }
+
+    .page-banner h1 {
+        font-size: 29px;
+    }
+
+}
+
+
+/* =========================================
+   6. MOBILE BOOK GRID
+========================================= */
+
+@media (max-width: 600px) {
+
+    .book-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .book-card {
+        border-radius: 9px;
+    }
+
+    .book-card-image {
+        height: 175px;
+    }
+
+    .book-card-image img {
+        padding: 6px;
+    }
+
+    .book-card-content {
+        padding: 11px;
+    }
+
+    .book-card h3 {
+        font-size: 13px;
+        line-height: 1.4;
+    }
+
+    .book-author {
+        font-size: 11px;
+    }
+
+    .book-description {
+        font-size: 11px;
+    }
+
+    .current-price {
+        font-size: 16px;
+    }
+
+    .old-price {
+        font-size: 11px;
+    }
+
+    .book-card-actions {
+        flex-direction: column;
+    }
+
+    .book-card-actions .btn {
+        width: 100%;
+        padding: 9px 5px;
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   7. SMALL MOBILE DEVICES
+========================================= */
+
+@media (max-width: 380px) {
+
+    .container {
+        width: 94%;
+    }
+
+    .logo {
+        font-size: 21px;
+    }
+
+    .header-actions {
+        gap: 7px;
+    }
+
+    .header-login {
+        font-size: 11px;
+    }
+
+    .header-register {
+        padding: 7px 9px;
+        font-size: 10px;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .btn {
+        width: 100%;
+    }
+
+    .book-card-image {
+        height: 150px;
+    }
+
+    .book-card-content {
+        padding: 9px;
+    }
+
+    .book-card h3 {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================
+   8. CATEGORY GRID
+========================================= */
+
+@media (max-width: 600px) {
+
+    .category-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .category-card {
+        padding: 20px 10px;
+    }
+
+    .category-card img {
+        width: 42px;
+        height: 42px;
+    }
+
+    .category-card h3 {
+        font-size: 13px;
+    }
+
+    .category-card p {
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   9. FEATURES GRID
+========================================= */
+
+@media (max-width: 600px) {
+
+    .features-grid {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .feature-card {
+        padding: 22px;
+    }
+
+}
+
+
+/* =========================================
+   10. SEARCH AND FILTERS
+========================================= */
+
+@media (max-width: 600px) {
+
+    .search-filter-bar {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .search-filter-bar input,
+    .search-filter-bar select {
+        width: 100%;
+        min-width: 0;
+    }
+
+}
+
+
+/* =========================================
+   11. MOBILE BUTTONS
+========================================= */
+
+@media (max-width: 480px) {
+
+    .btn {
+        padding: 12px 17px;
+        font-size: 13px;
+    }
+
+    .btn-small {
+        padding: 9px 12px;
+        font-size: 11px;
+    }
+
+}
+
+
+/* =========================================
+   12. CONTACT SECTION
+========================================= */
+
+@media (max-width: 600px) {
+
+    .contact-info-card,
+    .contact-form-card {
+        padding: 20px;
+    }
+
+}
+
+
+/* =========================================
+   13. MOBILE FOOTER
+========================================= */
+
+@media (max-width: 600px) {
+
+    .site-footer {
+        padding: 45px 0 20px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 25px 15px;
+    }
+
+    .footer-brand {
+        grid-column: 1 / -1;
+    }
+
+    .footer-column h3 {
+        font-size: 14px;
+    }
+
+    .footer-column a {
+        font-size: 12px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+}
+
+
+/* =========================================
+   14. TABLE OVERFLOW
+========================================= */
+
+@media (max-width: 768px) {
+
+    .table-container {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        min-width: 650px;
+    }
+
+}
+
+
+/* =========================================
+   15. GENERAL MOBILE FIXES
+========================================= */
+
+@media (max-width: 768px) {
+
+    input,
+    select,
+    textarea {
+        max-width: 100%;
+    }
+
+    .content-section {
+        width: 90%;
+        padding: 40px 0;
+    }
+
+    .content-section h2 {
+        font-size: 22px;
+    }
+
+    .content-section p {
+        font-size: 14px;
+    }
+
+    .cta-section {
+        padding: 45px 18px;
+    }
+
+    .cta-section h2 {
+        font-size: 27px;
+    }
+
+}
+
+
+/* =========================================
+   16. LANDSCAPE MOBILE
+========================================= */
+
+@media (max-height: 500px) and (orientation: landscape) {
+
+    .hero {
+        padding: 35px 0;
+    }
+
+    .hero-container {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+
+}
+
+
+/* =========================================
+   17. REDUCED MOTION ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
