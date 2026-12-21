@@ -1,0 +1,137 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+
+    <title>Admin Panel | READORA</title>
+
+    <link rel="icon" href="../assets/favicon.ico">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #f7f6f2;
+            font-family: Arial, sans-serif;
+            color: #171717;
+        }
+
+        .admin-entry {
+            width: 90%;
+            max-width: 420px;
+            padding: 45px 30px;
+            text-align: center;
+            background: #ffffff;
+            border: 1px solid #e9e5dc;
+            border-radius: 16px;
+            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.06);
+        }
+
+        .admin-logo {
+            font-size: 30px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin-bottom: 8px;
+        }
+
+        .admin-label {
+            color: #a17c39;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .loader {
+            width: 38px;
+            height: 38px;
+            margin: 30px auto 20px;
+            border: 3px solid #eee8dc;
+            border-top-color: #a17c39;
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+        }
+
+        @keyframes spin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        #adminEntryMessage {
+            color: #666;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .admin-login-link {
+            display: inline-block;
+            margin-top: 20px;
+            color: #a17c39;
+            font-size: 14px;
+            font-weight: 600;
+            text-decoration: none;
+        }
+
+        .admin-login-link:hover {
+            text-decoration: underline;
+        }
+
+        .back-home {
+            display: block;
+            margin-top: 30px;
+            color: #888;
+            font-size: 12px;
+            text-decoration: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <main class="admin-entry">
+
+        <div class="admin-logo">READORA</div>
+        <div class="admin-label">Administration Panel</div>
+
+        <div class="loader" id="adminEntryLoading"></div>
+
+        <p id="adminEntryMessage">
+            Checking admin access. Please wait...
+        </p>
+
+        <a
+            href="login.html"
+            class="admin-login-link"
+            id="adminLoginLink"
+            hidden
+        >
+            Go to Admin Login
+        </a>
+
+        <a href="../index.html" class="back-home">
+            ← Back to Website
+        </a>
+
+    </main>
+
+    <!-- Supabase -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Configuration -->
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase.js"></script>
+
+    <!-- Admin Authentication -->
+    <script src="../js/admin/admin-auth.js"></script>
+
+</body>
+</html>
