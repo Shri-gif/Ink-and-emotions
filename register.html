@@ -1,0 +1,296 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create your READORA account and start building your digital library.">
+    <title>Create Account | READORA</title>
+
+    <link rel="icon" href="assets/favicon.ico">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/auth.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+
+<body class="auth-page">
+
+    <!-- HEADER -->
+    <header class="site-header">
+        <div class="container header-container">
+
+            <a href="index.html" class="logo">
+                READORA<span>.</span>
+            </a>
+
+            <nav class="main-nav" id="mainNav">
+                <a href="index.html">Home</a>
+                <a href="books.html">Explore Books</a>
+                <a href="about.html">About</a>
+                <a href="contact.html">Contact</a>
+            </nav>
+
+            <div class="header-actions">
+                <a href="login.html" class="btn btn-outline">
+                    Login
+                </a>
+
+                <button class="menu-toggle" id="menuToggle" aria-label="Toggle menu">
+                    ☰
+                </button>
+            </div>
+
+        </div>
+    </header>
+
+
+    <!-- REGISTER SECTION -->
+    <main class="auth-section">
+
+        <div class="auth-container">
+
+            <!-- LEFT CONTENT -->
+            <div class="auth-visual">
+
+                <div class="auth-visual-content">
+
+                    <span class="section-eyebrow">JOIN READORA</span>
+
+                    <h1>Every great journey begins with a page.</h1>
+
+                    <p>
+                        Create your free account and discover a world
+                        of digital books, knowledge and inspiration.
+                    </p>
+
+                    <div class="auth-benefits">
+
+                        <div class="auth-benefit">
+                            <span>✓</span>
+                            <p>Explore a growing collection of e-books.</p>
+                        </div>
+
+                        <div class="auth-benefit">
+                            <span>✓</span>
+                            <p>Read free previews before purchasing.</p>
+                        </div>
+
+                        <div class="auth-benefit">
+                            <span>✓</span>
+                            <p>Access purchased books from your library.</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- REGISTER FORM -->
+            <div class="auth-form-wrapper">
+
+                <div class="auth-form-header">
+
+                    <a href="index.html" class="auth-mobile-logo">
+                        READORA<span>.</span>
+                    </a>
+
+                    <h2>Create Your Account</h2>
+
+                    <p>Fill in your details to get started.</p>
+
+                </div>
+
+
+                <form id="registerForm" class="auth-form">
+
+                    <div class="form-group">
+                        <label for="fullName">Full Name</label>
+
+                        <input
+                            type="text"
+                            id="fullName"
+                            name="fullName"
+                            placeholder="Enter your full name"
+                            autocomplete="name"
+                            minlength="2"
+                            maxlength="100"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="Enter your email address"
+                            autocomplete="email"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="phone">Mobile Number</label>
+
+                        <input
+                            type="tel"
+                            id="phone"
+                            name="phone"
+                            placeholder="Enter your mobile number"
+                            autocomplete="tel"
+                            inputmode="tel"
+                            pattern="[0-9+\-\s]{10,16}"
+                            maxlength="16"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="password">Create Password</label>
+
+                        <div class="password-input-wrapper">
+
+                            <input
+                                type="password"
+                                id="password"
+                                name="password"
+                                placeholder="Create a strong password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="password"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+
+                        <small class="input-help">
+                            Password must contain at least 8 characters.
+                        </small>
+                    </div>
+
+
+                    <div class="form-group">
+                        <label for="confirmPassword">Confirm Password</label>
+
+                        <div class="password-input-wrapper">
+
+                            <input
+                                type="password"
+                                id="confirmPassword"
+                                name="confirmPassword"
+                                placeholder="Re-enter your password"
+                                autocomplete="new-password"
+                                minlength="8"
+                                required
+                            >
+
+                            <button
+                                type="button"
+                                class="toggle-password"
+                                data-target="confirmPassword"
+                                aria-label="Show password"
+                            >
+                                Show
+                            </button>
+
+                        </div>
+                    </div>
+
+
+                    <div class="form-group terms-group">
+
+                        <label class="checkbox-label">
+
+                            <input
+                                type="checkbox"
+                                id="acceptTerms"
+                                name="acceptTerms"
+                                required
+                            >
+
+                            <span>
+                                I agree to the
+                                <a href="terms.html" target="_blank">Terms & Conditions</a>
+                                and
+                                <a href="privacy.html" target="_blank">Privacy Policy</a>.
+                            </span>
+
+                        </label>
+
+                    </div>
+
+
+                    <div
+                        id="registerMessage"
+                        class="auth-message"
+                        role="alert"
+                        aria-live="polite"
+                        style="display:none;"
+                    ></div>
+
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary auth-submit-btn"
+                        id="registerSubmitBtn"
+                    >
+                        Create My Account
+                    </button>
+
+                </form>
+
+
+                <div class="auth-switch">
+                    <p>
+                        Already have an account?
+                        <a href="login.html">Login Here</a>
+                    </p>
+                </div>
+
+
+                <div class="auth-security-note">
+                    <span>🔒</span>
+                    <p>Your personal information is kept secure.</p>
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="auth-footer">
+        <div class="container">
+            <p>© 2026 READORA. All rights reserved.</p>
+            <a href="index.html">Back to Home</a>
+        </div>
+    </footer>
+
+
+    <!-- SCRIPTS -->
+    <script src="js/config.js"></script>
+    <script src="js/supabase.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/auth.js"></script>
+
+</body>
+</html>
