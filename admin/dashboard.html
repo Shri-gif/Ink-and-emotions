@@ -1,0 +1,579 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111111">
+
+    <title>Dashboard | READORA Admin</title>
+
+    <link rel="icon" href="../assets/favicon.ico">
+    <link rel="stylesheet" href="../css/admin.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            background: #f6f6f4;
+            color: #222;
+            font-family: Arial, sans-serif;
+        }
+
+        .admin-layout {
+            display: flex;
+            min-height: 100vh;
+        }
+
+        .sidebar {
+            width: 245px;
+            flex-shrink: 0;
+            padding: 28px 18px;
+            background: #171717;
+            color: #fff;
+        }
+
+        .brand {
+            padding: 0 12px 30px;
+            border-bottom: 1px solid #333;
+        }
+
+        .brand-name {
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: 3px;
+        }
+
+        .brand-label {
+            margin-top: 7px;
+            color: #c49b52;
+            font-size: 10px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-title {
+            margin: 28px 12px 12px;
+            color: #888;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav-links {
+            display: flex;
+            flex-direction: column;
+            gap: 7px;
+        }
+
+        .nav-links a {
+            display: block;
+            padding: 12px;
+            color: #bbb;
+            border-radius: 7px;
+            font-size: 13px;
+            text-decoration: none;
+            transition: 0.2s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            background: #303030;
+            color: #fff;
+        }
+
+        .nav-links a.active {
+            border-left: 3px solid #c49b52;
+        }
+
+        .main-content {
+            min-width: 0;
+            flex: 1;
+            padding: 30px;
+        }
+
+        .topbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 20px;
+            margin-bottom: 32px;
+        }
+
+        .topbar h1 {
+            margin: 0;
+            font-size: 26px;
+        }
+
+        .topbar p {
+            margin: 7px 0 0;
+            color: #888;
+            font-size: 13px;
+        }
+
+        .admin-profile {
+            color: #666;
+            font-size: 13px;
+        }
+
+        .section-title {
+            margin: 0 0 18px;
+            font-size: 17px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            padding: 22px;
+            background: #fff;
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+        }
+
+        .stat-label {
+            color: #888;
+            font-size: 12px;
+        }
+
+        .stat-value {
+            margin-top: 12px;
+            font-size: 27px;
+            font-weight: 700;
+        }
+
+        .stat-note {
+            margin-top: 8px;
+            color: #999;
+            font-size: 11px;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr;
+            gap: 20px;
+            margin-bottom: 25px;
+        }
+
+        .panel {
+            min-width: 0;
+            padding: 22px;
+            background: #fff;
+            border: 1px solid #eaeaea;
+            border-radius: 12px;
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 20px;
+        }
+
+        .panel-header h2 {
+            margin: 0;
+            font-size: 16px;
+        }
+
+        .panel-header a {
+            color: #a17c39;
+            font-size: 12px;
+            text-decoration: none;
+        }
+
+        .revenue-placeholder {
+            min-height: 190px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            background: #faf9f6;
+            border: 1px dashed #ddd5c8;
+            border-radius: 8px;
+            font-size: 13px;
+            text-align: center;
+        }
+
+        .payment-stats {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .payment-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            font-size: 13px;
+        }
+
+        .payment-row span:first-child {
+            color: #777;
+        }
+
+        .payment-row strong {
+            color: #222;
+        }
+
+        .table-wrapper {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            white-space: nowrap;
+        }
+
+        th,
+        td {
+            padding: 14px 12px;
+            border-bottom: 1px solid #eee;
+            text-align: left;
+            font-size: 12px;
+        }
+
+        th {
+            color: #888;
+            font-weight: 600;
+        }
+
+        td {
+            color: #444;
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 9px;
+            border-radius: 20px;
+            font-size: 10px;
+            font-weight: 700;
+        }
+
+        .status.success {
+            color: #267342;
+            background: #eaf7ee;
+        }
+
+        .status.pending {
+            color: #946b19;
+            background: #fff6df;
+        }
+
+        .status.failed {
+            color: #a13b3b;
+            background: #fff0f0;
+        }
+
+        .empty-row {
+            padding: 25px;
+            color: #999;
+            text-align: center;
+        }
+
+        .error-message {
+            display: none;
+            margin-bottom: 20px;
+            padding: 13px;
+            color: #a12626;
+            background: #fff0f0;
+            border-radius: 7px;
+            font-size: 13px;
+        }
+
+        .refresh-button {
+            padding: 9px 14px;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+            background: #fff;
+            color: #333;
+            cursor: pointer;
+        }
+
+        .refresh-button:hover {
+            border-color: #a17c39;
+            color: #a17c39;
+        }
+
+        .logout-button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 11px;
+            border: 1px solid #444;
+            border-radius: 7px;
+            background: transparent;
+            color: #ccc;
+            cursor: pointer;
+        }
+
+        .logout-button:hover {
+            background: #303030;
+            color: #fff;
+        }
+
+        @media (max-width: 1050px) {
+            .stats-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 700px) {
+            .admin-layout {
+                display: block;
+            }
+
+            .sidebar {
+                width: 100%;
+                padding: 18px;
+            }
+
+            .nav-links {
+                display: grid;
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-title {
+                margin-top: 20px;
+            }
+
+            .main-content {
+                padding: 20px 14px;
+            }
+
+            .topbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
+            .stats-grid {
+                gap: 10px;
+            }
+
+            .stat-card {
+                padding: 16px;
+            }
+
+            .stat-value {
+                font-size: 22px;
+            }
+        }
+
+        @media (max-width: 380px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="admin-layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="brand-name">READORA</div>
+            <div class="brand-label">Admin Dashboard</div>
+        </div>
+
+        <div class="nav-title">Main Menu</div>
+
+        <nav class="nav-links">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="books.html">Books</a>
+            <a href="customers.html">Customers</a>
+            <a href="orders.html">Orders</a>
+            <a href="payments.html">Payments</a>
+            <a href="settings.html">Settings</a>
+        </nav>
+
+        <button type="button" id="adminLogoutButton" class="logout-button">
+            Logout
+        </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="topbar">
+            <div>
+                <h1>Dashboard</h1>
+                <p>Welcome to your READORA administration panel.</p>
+            </div>
+
+            <div class="admin-profile" id="adminProfile">
+                Admin
+            </div>
+        </header>
+
+        <div id="dashboardError" class="error-message" role="alert"></div>
+
+        <!-- Statistics -->
+        <section>
+            <h2 class="section-title">Business Overview</h2>
+
+            <div class="stats-grid">
+
+                <div class="stat-card">
+                    <div class="stat-label">Total Earnings</div>
+                    <div class="stat-value" id="totalEarnings">₹0</div>
+                    <div class="stat-note">Verified successful payments</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Total Orders</div>
+                    <div class="stat-value" id="totalOrders">0</div>
+                    <div class="stat-note">All customer orders</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Total Books</div>
+                    <div class="stat-value" id="totalBooks">0</div>
+                    <div class="stat-note">Published book listings</div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-label">Total Customers</div>
+                    <div class="stat-value" id="totalCustomers">0</div>
+                    <div class="stat-note">Registered customers</div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Revenue and Payments -->
+        <section class="dashboard-grid">
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Revenue Overview</h2>
+
+                    <select id="revenuePeriod" aria-label="Revenue period">
+                        <option value="7">Last 7 Days</option>
+                        <option value="30" selected>Last 30 Days</option>
+                        <option value="90">Last 90 Days</option>
+                        <option value="365">Last 12 Months</option>
+                    </select>
+                </div>
+
+                <div id="revenueChart" class="revenue-placeholder">
+                    Revenue chart will appear here after data loads.
+                </div>
+            </div>
+
+            <div class="panel">
+                <div class="panel-header">
+                    <h2>Payment Overview</h2>
+                    <a href="payments.html">View All</a>
+                </div>
+
+                <div class="payment-stats">
+
+                    <div class="payment-row">
+                        <span>Successful Payments</span>
+                        <strong id="successfulPayments">0</strong>
+                    </div>
+
+                    <div class="payment-row">
+                        <span>Pending Payments</span>
+                        <strong id="pendingPayments">0</strong>
+                    </div>
+
+                    <div class="payment-row">
+                        <span>Failed Payments</span>
+                        <strong id="failedPayments">0</strong>
+                    </div>
+
+                    <div class="payment-row">
+                        <span>Today's Revenue</span>
+                        <strong id="todayRevenue">₹0</strong>
+                    </div>
+
+                    <div class="payment-row">
+                        <span>This Month's Revenue</span>
+                        <strong id="monthlyRevenue">₹0</strong>
+                    </div>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Recent Orders -->
+        <section class="panel">
+
+            <div class="panel-header">
+                <h2>Recent Orders</h2>
+
+                <div>
+                    <button
+                        type="button"
+                        id="refreshDashboard"
+                        class="refresh-button"
+                    >
+                        Refresh
+                    </button>
+
+                    <a href="orders.html">View All</a>
+                </div>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Book</th>
+                            <th>Amount</th>
+                            <th>Payment Status</th>
+                            <th>Date</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="recentOrders">
+                        <tr>
+                            <td colspan="6" class="empty-row">
+                                Loading recent orders...
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<!-- Supabase -->
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<!-- Configuration -->
+<script src="../js/config.js"></script>
+<script src="../js/supabase.js"></script>
+
+<!-- Admin Scripts -->
+<script src="../js/admin/admin-auth.js"></script>
+<script src="../js/admin/dashboard.js"></script>
+
+</body>
+</html>
