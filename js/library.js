@@ -29,7 +29,6 @@
     }
 
     function escapeHTML(value) {
-
         return UTILS.escapeHTML
             ? UTILS.escapeHTML(value)
             : String(value ?? "").replace(/[&<>"']/g, char => ({
@@ -39,95 +38,79 @@
                 '"': "&quot;",
                 "'": "&#039;"
             })[char]);
-
     }
 
     function formatDate(date) {
-
         return UTILS.formatDate
             ? UTILS.formatDate(date)
             : date
                 ? new Date(date).toLocaleDateString("en-IN")
                 : "—";
-
     }
 
     function showMessage(message, type = "info") {
-
         if (UTILS.showToast) {
             UTILS.showToast(message, type);
         } else {
             alert(message);
         }
-
     }
 
     function getCover(book) {
-
         return book.cover_url ||
             CONFIG.defaultBookCover ||
             "assets/images/default-book.png";
+    }
 
+    function setVisible(id, visible) {
+        const element = getElement(id);
+        if (!element) return;
+
+        element.hidden = !visible;
+        element.style.display = visible ? "" : "none";
     }
 
     /* =================================================
-       LOADING / EMPTY / ERROR STATES
+       LOADING STATES
     ================================================= */
 
     function showLoading() {
-
-        const loading = getElement("libraryLoading");
-        const grid = getElement("libraryBooks");
-        const empty = getElement("emptyLibrary");
-        const error = getElement("libraryError");
-
-        if (loading) loading.hidden = false;
-        if (grid) grid.hidden = true;
-        if (empty) empty.hidden = true;
-        if (error) error.hidden = true;
-
+        setVisible("libraryLoading", true);
+        setVisible("libraryBooks", false);
+        setVisible("emptyLibrary", false);
+        setVisible("libraryError", false);
+        setVisible("noLibraryResults", false);
     }
 
     function showEmpty() {
-
-        const loading = getElement("libraryLoading");
-        const grid = getElement("libraryBooks");
-        const empty = getElement("emptyLibrary");
-        const error = getElement("libraryError");
-
-        if (loading) loading.hidden = true;
-        if (grid) grid.hidden = true;
-        if (empty) empty.hidden = false;
-        if (error) error.hidden = true;
-
+        setVisible("libraryLoading", false);
+        setVisible("libraryBooks", false);
+        setVisible("emptyLibrary", true);
+        setVisible("libraryError", false);
+        setVisible("noLibraryResults", false);
     }
 
-    function showError() {
+    function showError(message) {
+        setVisible("libraryLoading", false);
+        setVisible("libraryBooks", false);
+        setVisible("emptyLibrary", false);
+        setVisible("libraryError", true);
+        setVisible("noLibraryResults", false);
 
-        const loading = getElement("libraryLoading");
-        const grid = getElement("libraryBooks");
-        const empty = getElement("emptyLibrary");
-        const error = getElement("libraryError");
+        const errorMessage = getElement("libraryErrorMessage");
 
-        if (loading) loading.hidden = true;
-        if (grid) grid.hidden = true;
-        if (empty) empty.hidden = true;
-        if (error) error.hidden = false;
-
+        if (errorMessage) {
+            errorMessage.textContent =
+                message || "Something went wrong while loading your books.";
+        }
     }
 
     function showBooks() {
-
-        const loading = getElement("libraryLoading");
-        const grid = getElement("libraryBooks");
-        const empty = getElement("emptyLibrary");
-        const error = getElement("libraryError");
-
-        if (loading) loading.hidden = true;
-        if (grid) grid.hidden = false;
-        if (empty) empty.hidden = true;
-        if (error) error.hidden = true;
-
+        setVisible("libraryLoading", false);
+        setVisible("libraryBooks", true);
+        setVisible("emptyLibrary", false);
+        setVisible("libraryError", false);
+        setVisible("noLibraryResults", false);
     }
 
     /* =================================================
@@ -181,7 +164,6 @@
                 purchased_at: item.granted_at,
                 ...item.books
             }));
-
     }
 
     /* =================================================
@@ -208,14 +190,12 @@
                 data-book-id="${id}">
 
                 <div class="library-book-cover">
-
                     <img
                         src="${cover}"
                         alt="${title} cover"
                         loading="lazy"
                         onerror="this.onerror=null;this.src='assets/images/default-book.png';"
                     >
-
                 </div>
 
                 <div class="library-book-info">
@@ -239,26 +219,22 @@
                         <button
                             type="button"
                             class="btn btn-primary"
-                            data-read-book="${id}"
-                        >
+                            data-read-book="${id}">
                             Read Book
                         </button>
 
                         <button
                             type="button"
                             class="btn btn-secondary"
-                            data-download-book="${id}"
-                        >
+                            data-download-book="${id}">
                             Download
                         </button>
 
                     </div>
 
                 </div>
-
             </article>
         `;
-
     }
 
     /* =================================================
@@ -272,8 +248,15 @@
         if (!container) return;
 
         if (!books || books.length === 0) {
-            showEmpty();
-            updateLibraryStats([]);
+            if (libraryBooks.length === 0) {
+                showEmpty();
+            } else {
+                setVisible("libraryLoading", false);
+                setVisible("libraryBooks", false);
+                setVisible("emptyLibrary", false);
+                setVisible("libraryError", false);
+                setVisible("noLibraryResults", true);
+            }
             return;
         }
 
@@ -281,50 +264,35 @@
             .map(createLibraryCard)
             .join("");
 
-        container.hidden = false;
-
         showBooks();
-
-        updateLibraryStats(books);
-
-        setupBookActionButtons();
-
     }
 
     /* =================================================
        LIBRARY STATISTICS
     ================================================= */
 
-    function updateLibraryStats(books) {
+    function updateLibraryStats() {
 
-        const totalBooks = getElement("totalLibraryBooks");
-        const totalPages = getElement("totalLibraryPages");
-        const totalLanguages = getElement("totalLibraryLanguages");
+        const totalElement = getElement("totalBooks");
+        const recentElement = getElement("recentBooks");
 
-        if (totalBooks) {
-            totalBooks.textContent = books.length;
+        if (totalElement) {
+            totalElement.textContent = libraryBooks.length;
         }
 
-        if (totalPages) {
+        const thirtyDaysAgo = Date.now() -
+            (30 * 24 * 60 * 60 * 1000);
 
-            const pages = books.reduce(
-                (total, book) =>
-                    total + Number(book.page_count || 0),
-                0
-            );
+        const recentCount = libraryBooks.filter(book => {
+            if (!book.purchased_at) return false;
 
-            totalPages.textContent = pages;
+            return new Date(book.purchased_at).getTime()
+                >= thirtyDaysAgo;
+        }).length;
+
+        if (recentElement) {
+            recentElement.textContent = recentCount;
         }
-
-        if (totalLanguages) {
-
-            const languages = new Set(
-                books.map(book => book.language).filter(Boolean)
-            );
-
-            totalLanguages.textContent = languages.size;
-        }
-
     }
 
     /* =================================================
@@ -347,15 +315,13 @@
             ].join(" ").toLowerCase();
 
             return searchableText.includes(search);
-
         });
 
         displayLibrary(filtered);
-
     }
 
     /* =================================================
-       SECURE BOOK ACCESS
+       GENERATE SECURE BOOK URL
     ================================================= */
 
     async function requestSecureBookURL(bookId) {
@@ -375,14 +341,15 @@
 
         if (error) throw error;
 
-        if (!data?.url) {
+        // Edge Function returns download_url
+        if (!data?.success || !data?.download_url) {
             throw new Error(
+                data?.message ||
                 "Secure book URL could not be generated."
             );
         }
 
-        return data.url;
-
+        return data.download_url;
     }
 
     /* =================================================
@@ -393,6 +360,17 @@
 
         const originalText = button?.textContent;
 
+        // Open tab immediately to avoid popup blocking.
+        const newTab = window.open("about:blank", "_blank");
+
+        if (!newTab) {
+            showMessage(
+                "Please allow pop-ups to read your ebook.",
+                "error"
+            );
+            return;
+        }
+
         try {
 
             if (button) {
@@ -402,15 +380,15 @@
 
             const url = await requestSecureBookURL(bookId);
 
-            window.open(
-                url,
-                "_blank",
-                "noopener,noreferrer"
-            );
+            newTab.location.href = url;
 
         } catch (error) {
 
             console.error("Read book error:", error);
+
+            if (!newTab.closed) {
+                newTab.close();
+            }
 
             showMessage(
                 error.message || "Unable to open book.",
@@ -423,9 +401,7 @@
                 button.disabled = false;
                 button.textContent = originalText || "Read Book";
             }
-
         }
-
     }
 
     /* =================================================
@@ -448,15 +424,13 @@
             const link = document.createElement("a");
 
             link.href = url;
-
-            link.download = "";
-
             link.rel = "noopener noreferrer";
 
+            // Browser may ignore download for cross-origin URLs.
+            link.download = "";
+
             document.body.appendChild(link);
-
             link.click();
-
             link.remove();
 
         } catch (error) {
@@ -474,9 +448,7 @@
                 button.disabled = false;
                 button.textContent = originalText || "Download";
             }
-
         }
-
     }
 
     /* =================================================
@@ -485,34 +457,27 @@
 
     function setupBookActionButtons() {
 
-        document.querySelectorAll("[data-read-book]")
+        const container = getElement("libraryBooks");
+
+        if (!container) return;
+
+        container.querySelectorAll("[data-read-book]")
             .forEach(button => {
 
                 button.addEventListener("click", function () {
-
-                    readBook(
-                        this.dataset.readBook,
-                        this
-                    );
-
+                    readBook(this.dataset.readBook, this);
                 });
 
             });
 
-        document.querySelectorAll("[data-download-book]")
+        container.querySelectorAll("[data-download-book]")
             .forEach(button => {
 
                 button.addEventListener("click", function () {
-
-                    downloadBook(
-                        this.dataset.downloadBook,
-                        this
-                    );
-
+                    downloadBook(this.dataset.downloadBook, this);
                 });
 
             });
-
     }
 
     /* =================================================
@@ -527,16 +492,20 @@
 
             libraryBooks = await fetchLibraryBooks();
 
+            if (!currentUser) return;
+
+            updateLibraryStats();
             displayLibrary(libraryBooks);
+            setupBookActionButtons();
 
         } catch (error) {
 
             console.error("Library loading error:", error);
 
-            showError();
-
+            showError(
+                error.message || "Unable to load your library."
+            );
         }
-
     }
 
     /* =================================================
@@ -546,28 +515,31 @@
     function setupLibraryEvents() {
 
         const searchInput = getElement("librarySearch");
-
-        const retryButton = getElement("retryLibrary");
+        const retryButton = getElement("retryLibraryBtn");
+        const clearSearchButton = getElement("clearLibrarySearch");
 
         if (searchInput) {
-
             searchInput.addEventListener("input", function () {
-
                 searchLibrary(this.value);
-
             });
-
         }
 
         if (retryButton) {
-
-            retryButton.addEventListener(
-                "click",
-                loadLibrary
-            );
-
+            retryButton.addEventListener("click", loadLibrary);
         }
 
+        if (clearSearchButton) {
+            clearSearchButton.addEventListener("click", function () {
+
+                if (searchInput) {
+                    searchInput.value = "";
+                }
+
+                displayLibrary(libraryBooks);
+                setupBookActionButtons();
+
+            });
+        }
     }
 
     /* =================================================
@@ -579,9 +551,7 @@
         if (!getElement("libraryBooks")) return;
 
         setupLibraryEvents();
-
         loadLibrary();
-
     }
 
     /* =================================================
