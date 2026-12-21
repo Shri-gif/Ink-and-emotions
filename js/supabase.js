@@ -31,9 +31,9 @@
     // SUPABASE CONFIGURATION
     // -------------------------------------
 
-    const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+    const SUPABASE_URL = "https://ifbcvtqhpeowrqgdhtvm.supabase.co/rest/v1/";
 
-    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+    const SUPABASE_ANON_KEY = "sb_publishable_MR8BliG_GaLAomaEOeesog_TRONZzcX";
 
     // -------------------------------------
     // CONFIGURATION VALIDATION
@@ -42,7 +42,7 @@
     function validateConfiguration() {
         if (
             !SUPABASE_URL ||
-            SUPABASE_URL === "YOUR_SUPABASE_PROJECT_URL"
+            SUPABASE_URL === "https://ifbcvtqhpeowrqgdhtvm.supabase.co/rest/v1/"
         ) {
             console.error(
                 "READORA: Please configure your Supabase project URL."
@@ -53,7 +53,7 @@
 
         if (
             !SUPABASE_ANON_KEY ||
-            SUPABASE_ANON_KEY === "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY"
+            SUPABASE_ANON_KEY === "sb_publishable_MR8BliG_GaLAomaEOeesog_TRONZzcX"
         ) {
             console.error(
                 "READORA: Please configure your Supabase public key."
