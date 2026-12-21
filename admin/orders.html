@@ -1,0 +1,435 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Orders | READORA Admin</title>
+
+    <link rel="icon" href="../assets/favicon.ico">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/responsive.css">
+    <link rel="stylesheet" href="../css/admin.css">
+
+    <style>
+        .orders-page {
+            max-width: 1500px;
+            padding: 35px;
+            margin: auto;
+        }
+
+        .page-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .page-heading h1 {
+            font-size: 28px;
+            margin-bottom: 6px;
+        }
+
+        .page-heading p {
+            color: #777;
+            margin: 0;
+        }
+
+        .admin-btn {
+            padding: 11px 18px;
+            border: none;
+            border-radius: 8px;
+            background: #171717;
+            color: white;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .admin-btn:hover {
+            background: #333;
+        }
+
+        .order-stats {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 18px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 22px;
+            border: 1px solid #eee;
+            border-radius: 12px;
+        }
+
+        .stat-card span {
+            color: #777;
+            font-size: 13px;
+            display: block;
+            margin-bottom: 10px;
+        }
+
+        .stat-card h2 {
+            font-size: 25px;
+            margin: 0;
+        }
+
+        .orders-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-bottom: 20px;
+        }
+
+        .orders-filters {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            flex: 1;
+        }
+
+        .orders-filters input,
+        .orders-filters select {
+            padding: 12px 14px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            background: white;
+            font-size: 14px;
+            outline: none;
+        }
+
+        .orders-filters input {
+            min-width: 220px;
+            flex: 1;
+        }
+
+        .orders-filters input:focus,
+        .orders-filters select:focus {
+            border-color: #b08b48;
+        }
+
+        .table-container {
+            background: white;
+            border: 1px solid #eee;
+            border-radius: 12px;
+            overflow-x: auto;
+        }
+
+        .orders-table {
+            width: 100%;
+            min-width: 1050px;
+            border-collapse: collapse;
+        }
+
+        .orders-table th,
+        .orders-table td {
+            padding: 16px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+            font-size: 13px;
+        }
+
+        .orders-table th {
+            background: #f8f7f4;
+            color: #555;
+            font-weight: 600;
+        }
+
+        .orders-table td {
+            color: #333;
+        }
+
+        .order-id {
+            font-weight: 600;
+            color: #171717;
+        }
+
+        .customer-info strong {
+            display: block;
+            color: #222;
+        }
+
+        .customer-info small {
+            display: block;
+            color: #777;
+            margin-top: 4px;
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 600;
+            text-transform: capitalize;
+            white-space: nowrap;
+        }
+
+        .status-paid,
+        .status-completed,
+        .status-success {
+            background: #e7f6eb;
+            color: #21843c;
+        }
+
+        .status-pending {
+            background: #fff4d6;
+            color: #956500;
+        }
+
+        .status-failed,
+        .status-cancelled {
+            background: #fdeaea;
+            color: #b42318;
+        }
+
+        .status-refunded {
+            background: #eee8ff;
+            color: #6941c6;
+        }
+
+        .view-order-btn {
+            padding: 8px 12px;
+            background: #f5f1e8;
+            color: #765a2d;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        .view-order-btn:hover {
+            background: #e9dfcc;
+        }
+
+        .loading-state,
+        .empty-state,
+        .error-state {
+            padding: 45px 20px;
+            text-align: center;
+            color: #777;
+        }
+
+        .error-state {
+            color: #b42318;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        @media (max-width: 1000px) {
+            .order-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .orders-page {
+                padding: 20px 12px;
+            }
+
+            .page-heading h1 {
+                font-size: 23px;
+            }
+
+            .order-stats {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+
+            .orders-toolbar {
+                align-items: stretch;
+            }
+
+            .orders-filters {
+                flex-direction: column;
+            }
+
+            .orders-filters input,
+            .orders-filters select {
+                width: 100%;
+                box-sizing: border-box;
+            }
+
+            .orders-toolbar > button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="admin-layout">
+
+        <!-- Sidebar -->
+        <aside class="admin-sidebar">
+
+            <div class="admin-brand">
+                <h2>READORA</h2>
+                <span>ADMIN PANEL</span>
+            </div>
+
+            <nav class="admin-nav">
+                <a href="dashboard.html">Dashboard</a>
+                <a href="books.html">Books</a>
+                <a href="customers.html">Customers</a>
+                <a href="orders.html" class="active">Orders</a>
+                <a href="payments.html">Payments</a>
+                <a href="settings.html">Settings</a>
+            </nav>
+
+            <button id="adminLogoutButton" class="admin-logout">
+                Logout
+            </button>
+
+        </aside>
+
+        <!-- Main Content -->
+        <main class="admin-main">
+
+            <div class="orders-page">
+
+                <div class="page-heading">
+                    <div>
+                        <h1>Orders Management</h1>
+                        <p>View and monitor all customer orders.</p>
+                    </div>
+
+                    <button class="admin-btn" id="refreshOrders">
+                        Refresh Orders
+                    </button>
+                </div>
+
+                <!-- Statistics -->
+                <section class="order-stats">
+
+                    <div class="stat-card">
+                        <span>Total Orders</span>
+                        <h2 id="totalOrders">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Successful Orders</span>
+                        <h2 id="successfulOrders">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Pending Orders</span>
+                        <h2 id="pendingOrders">0</h2>
+                    </div>
+
+                    <div class="stat-card">
+                        <span>Failed Orders</span>
+                        <h2 id="failedOrders">0</h2>
+                    </div>
+
+                </section>
+
+                <!-- Filters -->
+                <section class="orders-toolbar">
+
+                    <div class="orders-filters">
+
+                        <input
+                            type="search"
+                            id="orderSearch"
+                            placeholder="Search order ID, customer or email..."
+                        >
+
+                        <select id="orderStatusFilter">
+                            <option value="all">All Statuses</option>
+                            <option value="paid">Paid</option>
+                            <option value="pending">Pending</option>
+                            <option value="failed">Failed</option>
+                            <option value="cancelled">Cancelled</option>
+                            <option value="refunded">Refunded</option>
+                        </select>
+
+                        <input
+                            type="date"
+                            id="orderDateFilter"
+                            aria-label="Filter orders by date"
+                        >
+
+                    </div>
+
+                </section>
+
+                <!-- Orders Table -->
+                <section class="table-container">
+
+                    <table class="orders-table">
+
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Books</th>
+                                <th>Order Date</th>
+                                <th>Amount</th>
+                                <th>Payment Status</th>
+                                <th>Order Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ordersTableBody">
+
+                            <tr>
+                                <td colspan="8" class="loading-state">
+                                    Loading orders...
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                    <!-- Empty State -->
+                    <div id="emptyOrders" class="empty-state hidden">
+                        <h3>No Orders Found</h3>
+                        <p>Customer orders will appear here after checkout.</p>
+                    </div>
+
+                    <!-- Error State -->
+                    <div id="ordersError" class="error-state hidden">
+                        <h3>Unable to Load Orders</h3>
+                        <p>Please check your connection and try again.</p>
+
+                        <button class="admin-btn" id="retryOrders">
+                            Try Again
+                        </button>
+                    </div>
+
+                </section>
+
+                <p id="orderCount" style="margin-top: 18px; color: #777; font-size: 13px;">
+                    Showing 0 orders
+                </p>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <script src="../js/config.js"></script>
+    <script src="../js/supabase.js"></script>
+
+    <script src="../js/admin/admin-auth.js"></script>
+    <script src="../js/admin/order-management.js"></script>
+
+</body>
+</html>
