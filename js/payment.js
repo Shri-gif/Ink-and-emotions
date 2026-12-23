@@ -2,6 +2,7 @@
 /* =====================================================
    READORA - PAYMENT MANAGEMENT
    File: js/payment.js
+   Payment: Personal UPI (Manual Verification)
    ===================================================== */
 
 (function () {
@@ -13,38 +14,8 @@
 
         CONFIG: {
             createPaymentFunction: "create-payment",
-            verifyPaymentFunction: "verify-payment",
             successPage: "payment-success.html",
-            failedPage: "payment-failed.html",
-            razorpayScript:
-                "https://checkout.razorpay.com/v1/checkout.js"
-        },
-
-        async loadRazorpay() {
-            if (window.Razorpay) return true;
-
-            return new Promise((resolve, reject) => {
-                const existing = document.querySelector(
-                    'script[src="' + this.CONFIG.razorpayScript + '"]'
-                );
-
-                if (existing) {
-                    existing.addEventListener("load", () => resolve(true));
-                    existing.addEventListener("error", reject);
-                    return;
-                }
-
-                const script = document.createElement("script");
-                script.src = this.CONFIG.razorpayScript;
-                script.async = true;
-
-                script.onload = () => resolve(true);
-                script.onerror = () => reject(
-                    new Error("Payment gateway load nahi ho paaya.")
-                );
-
-                document.head.appendChild(script);
-            });
+            failedPage: "payment-failed.html"
         },
 
         async getClient() {
@@ -60,130 +31,96 @@
             } = await client.auth.getSession();
 
             if (error || !session) {
-                throw new Error("Payment ke liye login karna zaroori hai.");
+                throw new Error("Payment ke liye login zaroori hai.");
             }
 
             return client;
         },
 
         async startPayment(data) {
+
             if (this.isProcessing) return;
 
             this.isProcessing = true;
 
             try {
-                if (!data || !data.bookId || !data.customer) {
-                    throw new Error("Invalid checkout information.");
+
+                if (!data || !data.orderId) {
+                    throw new Error("Invalid order information.");
                 }
 
                 const client = await this.getClient();
 
-                await this.loadRazorpay();
-
-                /*
-                 * STEP 1:
-                 * Backend creates the order.
-                 *
-                 * Backend must:
-                 * - Verify authenticated user.
-                 * - Fetch actual book price from database.
-                 * - Check book is published.
-                 * - Create order and payment record.
-                 * - Create Razorpay order using secret key.
-                 *
-                 * Never trust price sent by frontend.
-                 */
-
-                const { data: orderData, error: orderError } =
-                    await client.functions.invoke(
-                        this.CONFIG.createPaymentFunction,
-                        {
-                            body: {
-                                book_id: data.bookId,
-                                customer: {
-                                    name: data.customer.name,
-                                    email: data.customer.email,
-                                    phone: data.customer.phone
-                                }
-                            }
+                // STEP 1: Create UPI payment intent.
+                const {
+                    data: paymentData,
+                    error
+                } = await client.functions.invoke(
+                    this.CONFIG.createPaymentFunction,
+                    {
+                        body: {
+                            order_id: data.orderId
                         }
-                    );
+                    }
+                );
 
-                if (orderError) {
+                if (error) {
                     throw new Error(
-                        orderError.message || "Order create nahi ho paaya."
+                        error.message || "Payment create nahi ho paaya."
                     );
                 }
 
                 if (
-                    !orderData ||
-                    !orderData.razorpay_order_id ||
-                    !orderData.razorpay_key_id ||
-                    !orderData.amount ||
-                    !orderData.currency
+                    !paymentData ||
+                    !paymentData.success ||
+                    !paymentData.payment_id ||
+                    !paymentData.upi_url ||
+                    !paymentData.amount
                 ) {
-                    throw new Error(
-                        "Payment server se invalid response mila."
-                    );
+                    throw new Error("Invalid payment response.");
+                }
+
+                // STEP 2: Validate UPI intent URL.
+                const upiUrl = new URL(paymentData.upi_url);
+
+                if (
+                    upiUrl.protocol !== "upi:" ||
+                    upiUrl.hostname !== "pay"
+                ) {
+                    throw new Error("Invalid UPI payment link.");
+                }
+
+                // STEP 3: Show payment information.
+                const amount = Number(paymentData.amount);
+
+                if (!Number.isFinite(amount) || amount <= 0) {
+                    throw new Error("Invalid payment amount.");
+                }
+
+                const confirmed = window.confirm(
+                    "READORA Payment\n\n" +
+                    "Amount: ₹" + amount.toFixed(2) +
+                    "\n\nUPI app open karke payment complete karein."
+                );
+
+                if (!confirmed) {
+                    this.isProcessing = false;
+                    return;
                 }
 
                 /*
-                 * STEP 2:
-                 * Open Razorpay Checkout.
+                 * UPI app opens here.
+                 *
+                 * Returning from UPI app does NOT mean
+                 * payment has been verified.
+                 *
+                 * Admin must check actual bank transaction.
                  */
 
-                const options = {
-                    key: orderData.razorpay_key_id,
-
-                    amount: orderData.amount,
-                    currency: orderData.currency,
-
-                    name: "READORA",
-                    description: orderData.book_title || "E-book Purchase",
-
-                    order_id: orderData.razorpay_order_id,
-
-                    prefill: {
-                        name: data.customer.name,
-                        email: data.customer.email,
-                        contact: data.customer.phone
-                    },
-
-                    theme: {
-                        color: "#B89552"
-                    },
-
-                    modal: {
-                        ondismiss: () => {
-                            this.isProcessing = false;
-                        }
-                    },
-
-                    handler: async (response) => {
-                        await this.verifyPayment(
-                            response,
-                            orderData
-                        );
-                    }
-                };
-
-                const razorpay = new window.Razorpay(options);
-
-                razorpay.on("payment.failed", (response) => {
-                    console.error(
-                        "Razorpay payment failed:",
-                        response.error
-                    );
-
-                    this.redirectFailed({
-                        orderId: orderData.order_id,
-                        reason: "Payment gateway reported failure."
-                    });
-                });
-
-                razorpay.open();
+                window.location.href = paymentData.upi_url;
 
             } catch (error) {
+
                 console.error("Payment start error:", error);
 
                 this.isProcessing = false;
@@ -194,102 +131,15 @@
             }
         },
 
-        /*
-         * STEP 3:
-         * Send Razorpay response to secure backend.
-         *
-         * Backend verifies:
-         * - Razorpay signature.
-         * - Razorpay order ID.
-         * - Payment ID.
-         * - Amount and currency.
-         * - Existing order ownership.
-         *
-         * Backend grants book_access only after verification.
-         */
-
-        async verifyPayment(response, orderData) {
-            try {
-                const client = await this.getClient();
-
-                const { data, error } =
-                    await client.functions.invoke(
-                        this.CONFIG.verifyPaymentFunction,
-                        {
-                            body: {
-                                order_id: orderData.order_id,
-                                razorpay_order_id:
-                                    response.razorpay_order_id,
-                                razorpay_payment_id:
-                                    response.razorpay_payment_id,
-                                razorpay_signature:
-                                    response.razorpay_signature
-                            }
-                        }
-                    );
-
-                if (error) {
-                    throw new Error(
-                        error.message || "Payment verification pending."
-                    );
-                }
-
-                if (!data || data.status !== "success") {
-                    throw new Error(
-                        "Payment abhi verify nahi hua hai."
-                    );
-                }
-
-                /*
-                 * Only backend-confirmed success reaches here.
-                 */
-
-                const params = new URLSearchParams({
-                    order_id: orderData.order_id
-                });
-
-                window.location.href =
-                    this.CONFIG.successPage + "?" + params.toString();
-
-            } catch (error) {
-                console.error("Payment verification error:", error);
-
-                /*
-                 * Do not mark payment as failed just because
-                 * verification request encountered an error.
-                 * The payment may already have succeeded.
-                 */
-
-                this.isProcessing = false;
-
-                this.showMessage(
-                    "Payment verification pending hai. Please My Library ya order status check karein. Dobara payment karne se pehle status confirm karein."
-                );
-            }
-        },
-
-        redirectFailed(data) {
-            const params = new URLSearchParams();
-
-            if (data.orderId) {
-                params.set("order_id", data.orderId);
-            }
-
-            if (data.reason) {
-                params.set("reason", data.reason);
-            }
-
-            window.location.href =
-                this.CONFIG.failedPage + "?" + params.toString();
-        },
-
         showMessage(message) {
+
             if (window.READORA_UTILS?.showToast) {
                 window.READORA_UTILS.showToast(message, "error");
             } else {
                 alert(message);
             }
         }
+
     };
 
     window.READORA_PAYMENT = Payment;
